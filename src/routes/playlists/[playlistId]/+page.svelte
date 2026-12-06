@@ -71,12 +71,8 @@
     function removeFromPlaylist(playlistId: string | undefined) {
         if (!playlistId) return;
 
-        fetch(`${API_URL}/playlists/${playlistId}/song`, {
+        fetch(`${API_URL}/playlists/${playlistId}/song/${$targetedSong?.relationId}`, {
             method: "DELETE",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({ relationId: $targetedSong?.relationId }),
         })
             .then(() => {
                 toast.success("Song removed from playlist");
