@@ -16,26 +16,8 @@ export async function scan(){
     return data
 }
 
-export async function pruneSongs(){
-    const response = await fetch(`${API_URL}/tasks/prune-songs`, {method: 'post'})
-    const data = await response.json() as {taskId: string}
-    return data
-}
-
-export async function pruneArtists(){
-    const response = await fetch(`${API_URL}/tasks/prune-artists`, {method: 'post'})
-    const data = await response.json() as {taskId: string}
-    return data
-}
-
-export async function pruneAlbums(){
-    const response = await fetch(`${API_URL}/tasks/prune-albums`, {method: 'post'})
-    const data = await response.json() as {taskId: string}
-    return data
-}
-
-export async function pruneAssets(){
-    const response = await fetch(`${API_URL}/tasks/prune-assets`, {method: 'post'})
+export async function prune(){
+    const response = await fetch(`${API_URL}/tasks/prune`, {method: 'post'})
     const data = await response.json() as {taskId: string}
     return data
 }

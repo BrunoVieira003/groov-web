@@ -6,10 +6,7 @@
     import searchIcon from '$lib/assets/icons/search.svg?raw'
     import uploadIcon from '$lib/assets/icons/upload.svg?raw'
     import pruneSongIcon from '$lib/assets/icons/cut-song.svg?raw'
-    import pruneArtistIcon from '$lib/assets/icons/cut-artist.svg?raw'
-    import pruneAlbumIcon from '$lib/assets/icons/cut-album.svg?raw'
-    import pruneAssetIcon from '$lib/assets/icons/cut-asset.svg?raw'
-    import { pruneAlbums, pruneArtists, pruneAssets, pruneSongs, scan, upload } from "$lib/actions/library";
+    import { prune, scan, upload } from "$lib/actions/library";
 
     const handleUpload = async (e: SubmitEvent & { currentTarget: HTMLFormElement }) => {
         e.preventDefault()
@@ -39,27 +36,9 @@
     const maintenanceTasks = [
         {
             icon: pruneSongIcon,
-            title: 'Prune songs',
-            description: 'Verify the database for songs with no file associated. This is useful when you delete a file, but the app still has the song on the database',
-            onsubmit: runTask(pruneSongs, 'Prune songs'),
-        },
-        {
-            icon: pruneArtistIcon,
-            title: 'Prune artists',
-            description: 'Verify the database for artists with no song associated.',
-            onsubmit: runTask(pruneArtists, 'Prune artists'),
-        },
-        {
-            icon: pruneAlbumIcon,
-            title: 'Prune albums',
-            description: 'Verify the database for albums with no song associated.',
-            onsubmit: runTask(pruneAlbums, 'Prune albums'),
-        },
-        {
-            icon: pruneAssetIcon,
-            title: 'Prune assets',
-            description: 'Remove unused images for songs and albums',
-            onsubmit: runTask(pruneAssets, 'Prune assets'),
+            title: 'Prune data',
+            description: 'Verify the database for songs with no file associated or assets without association. This is useful when you delete a file, but the app still has the song metadata on the database',
+            onsubmit: runTask(prune, 'Prune'),
         },
     ]
 </script>
