@@ -21,7 +21,7 @@
                 headers: {
                     "Content-Type": "application/json"
                 },
-                body: JSON.stringify({ songId: song.id }),
+                body: JSON.stringify({ songIds: [song.id] }),
             })
             if (!response.ok) throw new Error(`HTTP ${response.status}`)
 
