@@ -15,11 +15,8 @@
     }
 </script>
 
-<button
-class="flex items-center w-fit not-sm:mx-auto not-sm:mt-6 gap-1 py-1 pr-3 pl-1 rounded-md sm:mb-6 text-heading cursor-pointer bg-accent hover:bg-accent-hover"
-onclick={handlePlayAll}
->
-    <div class="size-8">
+<button class="btn btn-primary gap-1 py-1.5 pl-2 pr-3" onclick={handlePlayAll}>
+    <div class="size-7">
         {@html playIcon}
     </div>
     Play

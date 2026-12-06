@@ -51,7 +51,7 @@
 
 <form
     role="search"
-    class="relative text-legend has-[.input:focus]:text-white w-full sm:w-72"
+    class="relative text-legend focus-within:text-heading w-full sm:w-72"
     onsubmit={(e) => {
         e.preventDefault();
         applyNow();
@@ -63,9 +63,9 @@
         oninput={onInput}
         {placeholder}
         aria-label={placeholder}
-        class="input bg-surface py-1 text-md w-full pl-3 pr-9 rounded-md outline-none border border-border focus:bg-surface-active"
+        class="input w-full pr-9"
     />
-    <div class="absolute top-1/2 -translate-y-1/2 opacity-70 right-2 pointer-events-none">
+    <div class="absolute top-1/2 -translate-y-1/2 right-2 pointer-events-none">
         {@html searchIcon}
     </div>
 </form>

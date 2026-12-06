@@ -5,7 +5,7 @@
 
     let previousVolume = $state($volume);
     let muted = $derived($volume === 0);
-    let progress = $derived((($volume - 0) / (1 - 0)) * 100);
+    let progress = $derived($volume * 100);
 
     function toggleMute() {
         if (!muted) {
@@ -18,18 +18,20 @@
 </script>
 
 <div class="flex items-center gap-1">
-    <button class="cursor-pointer *:size-7 text-heading" onclick={toggleMute}>
-        {#if muted}
-            {@html muteIcon}
-        {:else}
-            {@html volumeIcon}
-        {/if}
+    <button class="btn-icon" title={muted ? "Unmute" : "Mute"} onclick={toggleMute}>
+        <div class="size-6">
+            {#if muted}
+                {@html muteIcon}
+            {:else}
+                {@html volumeIcon}
+            {/if}
+        </div>
     </button>
 
     <input
         type="range"
         bind:value={$volume}
-        class="volume-control bg-linear-to-l from-surface to-heading from-0% to-10%"
+        class="volume-control"
         onchange={() => (previousVolume = $volume)}
         min="0"
         max="1"
@@ -49,7 +51,6 @@
         cursor: pointer;
     }
 
-    /* Thumb: for Chrome, Safari, Edge */
     .volume-control::-webkit-slider-thumb {
         -webkit-appearance: none;
         appearance: none;
@@ -60,7 +61,6 @@
         box-shadow: none;
     }
 
-    /* Thumb: for Firefox */
     .volume-control::-moz-range-thumb {
         border: none;
         width: 1rem;

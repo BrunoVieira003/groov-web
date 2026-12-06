@@ -10,10 +10,12 @@
     let {title, subtitle, children}: Props = $props()
 </script>
 
-<div class="mb-4 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-    <div>
-        <h1 class="text-5xl w-fit text-heading not-sm:mx-auto mb-2">{title}</h1>
-        <h2 class="text-subheading">{subtitle}</h2>
+<div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div class="not-sm:text-center">
+        <h1 class="text-5xl text-heading mb-2">{title}</h1>
+        {#if subtitle}
+            <h2 class="text-subheading">{subtitle}</h2>
+        {/if}
     </div>
     {#if children}
         {@render children()}

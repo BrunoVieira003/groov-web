@@ -12,8 +12,12 @@
     import { applyAction, enhance } from "$app/forms";
     import { updatePlaylistCover } from "$lib/actions/playlist";
     import { API_URL } from "$lib";
+    import type { Collection } from "$lib/stores/queue";
+    import { formatCount } from "$lib/formatters/count";
 
     let { data }: PageProps = $props()
+
+    let collection = $derived<Collection>({id: data.playlist?.id || '', type: 'playlist', name: data.playlist?.title || ''})
 
     let editing = $state(false)
     let pictureModal = $state<Modal>()
@@ -89,22 +93,22 @@
 </script>
 
 
-<div class="w-full flex gap-6 mx-2 sm:mx-auto mb-6">
-    <div class="relative"
+<div class="w-full flex not-sm:flex-col gap-6 mb-6">
+    <div class="relative self-center"
     role="alert"
     onmouseenter={() => editPictureButton = true}
     onmouseleave={() => editPictureButton = false}
     >
         <img
         src={pictureSrc}
-        alt="album_cover_art"
-        class="aspect-square! self-center size-80 rounded-xl object-cover volume-shadow"
+        alt="playlist_cover_art"
+        class="cover size-80 rounded-xl shadow-cover"
         {@attach fallbackImage}
         >
 
         {#if editPictureButton}
             <button
-            class="absolute bottom-0 right-0 text-heading bg-background p-2 size-10 rounded-tl-lg cursor-pointer"
+            class="absolute bottom-0 right-0 text-heading bg-background p-2 size-10 rounded-tl-lg rounded-br-xl cursor-pointer"
             onclick={() => pictureModal?.show()}
             >
             {@html EditIcon}
@@ -112,36 +116,40 @@
         {/if}
     </div>
 
-    <div class="w-fit max-w-10/12">
-        <p class="mb-1 text-sm text-legend">Playlist</p>
-        <div 
-        class="flex gap-4"
-        role="alert"
-        onmouseenter={() => editTitleButton = true} 
-        onmouseleave={() => editTitleButton = false}
-        >
-            <h1 
-            class="text-5xl mb-1 text-heading"
-            class:editable={editing}
-            {@attach editable(
-                data.playlist?.title, 
-                (v) => updatePlaylist(data.playlist?.id, v), 
-                editing
-            )}
+    <div class="flex flex-col justify-between gap-6 min-w-0 not-sm:text-center">
+        <div>
+            <p class="mb-1 text-sm text-legend">Playlist</p>
+            <div
+            class="flex gap-4 not-sm:justify-center"
+            role="alert"
+            onmouseenter={() => editTitleButton = true}
+            onmouseleave={() => editTitleButton = false}
             >
-            {""}
-            </h1>
-            {#if editTitleButton}
-                <button type="button" onclick={() => editing = true } class="size-6 text-legend hover:text-heading cursor-pointer">{@html EditIcon}</button>
-            {/if}
+                <h1
+                class="text-5xl mb-2 text-heading"
+                class:editable={editing}
+                {@attach editable(
+                    data.playlist?.title,
+                    (v) => updatePlaylist(data.playlist?.id, v),
+                    editing
+                )}
+                >
+                {""}
+                </h1>
+                {#if editTitleButton}
+                    <button type="button" onclick={() => editing = true } class="size-6 text-legend hover:text-heading cursor-pointer">{@html EditIcon}</button>
+                {/if}
+            </div>
+            <p class="text-sm text-legend">{formatCount(data.playlist?.songs.length, 'song')}</p>
         </div>
-        <p class="text-sm text-legend mb-4">{data.playlist?.songs.length} {data.playlist && data.playlist?.songs.length > 1 ? 'songs': 'song'}</p>
-        <PlayAll tracks={data.playlist?.songs || []} collection={ {id: data.playlist?.id || '', type: 'playlist', name: data.playlist?.title || ''} }/>
+        <div class="flex gap-2 items-center not-sm:justify-center">
+            <PlayAll tracks={data.playlist?.songs || []} {collection}/>
+        </div>
     </div>
 </div>
 
 <SongList
-collection={ {id: data.playlist?.id || '', type: 'playlist', name: data.playlist?.title || ''} }
+{collection}
 tracks={data.playlist?.songs || []}
 extraActions={[
     {label: 'Remove from playlist', cmd: () => removeFromPlaylist(data.playlist?.id)}
@@ -150,21 +158,21 @@ extraActions={[
 
 <Modal bind:this={pictureModal} title="Update playlist picture">
     <form class="flex flex-col gap-4" method="POST" action="?/updateCover" enctype="multipart/form-data" onsubmit={handleUpdateCover}>
-        <h2 class="text-subheading text-xl">Choose picture for playlist</h2>
+        <p class="text-subheading">Choose a picture for the playlist</p>
         <input name="file" bind:files={pictures} id="picture" type="file" class="hidden"/>
         {#if pictures && pictures.length > 0}
             <div class="flex flex-col gap-6">
                 <div class="flex w-full justify-center items-center gap-4 min-w-0">
                     <p class="min-w-0 truncate p-4 text-heading bg-surface-active rounded-md">{pictures.item(0)?.name}</p>
-                    <button type="button" onclick={() => clearPictureForm(false)} class="shrink-0 text-subheading text-sm cursor-pointer hover:bg-surface-hover p-2 rounded-md">Clear</button>
+                    <button type="button" onclick={() => clearPictureForm(false)} class="btn btn-ghost shrink-0 text-sm text-subheading">Clear</button>
                 </div>
                 <div class="flex w-full gap-2 justify-end">
-                    <button type="button" onclick={() => clearPictureForm()} class="bg-surface-hover text-heading rounded-md p-2 w-fit cursor-pointer">Cancel</button>
-                    <button type="submit" class="bg-surface-hover text-heading rounded-md p-2 w-fit cursor-pointer">Submit</button>
+                    <button type="button" onclick={() => clearPictureForm()} class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Submit</button>
                 </div>
             </div>
         {:else}
-            <label for="picture" class="hover:bg-surface-hover aspect-square self-center flex items-center justify-center font-semibold text-legend w-full max-w-80 rounded-xl border-4 border-border border-dashed cursor-pointer">Choose file</label>
+            <label for="picture" class="dropzone aspect-square self-center w-full max-w-80">Choose file</label>
         {/if}
     </form>
 </Modal>

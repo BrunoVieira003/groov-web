@@ -63,7 +63,7 @@
 
 {#if open}
     <div
-        class="flex flex-col bg-surface fixed z-50 shadow-md shadow-shadow p-1 border border-border rounded-lg"
+        class="menu fixed z-50"
         style="top: {pos.y}px; left: {pos.x}px;"
         bind:this={container}
         transition:fade={{ duration: 50 }}
@@ -74,7 +74,7 @@
                     action.cmd();
                     afterExecute();
                 }}
-                class="px-4 py-2 cursor-pointer rounded-md text-heading bg-surface hover:bg-surface-hover text-start"
+                class="menu-item"
             >
                 {action.label}
             </button>

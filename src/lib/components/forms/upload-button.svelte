@@ -34,32 +34,16 @@
     bind:this={button}
     onclick={() => fileInput?.click()}
     type="button"
-    class='bg-surface hover:bg-surface-hover text-heading rounded-lg cursor-pointer w-full border border-border border-dashed'
-    class:big={size === 'big'}
-    class:normal={size === 'normal'}
-    class:filled={value}
+    class={[
+        'dropzone w-full',
+        size === 'big' ? 'p-8' : 'p-2 text-nowrap',
+        value && 'bg-surface-active text-heading',
+    ]}
     >
     {#if value && typeof value === 'string'}
         <p class="text-sm">{filename}</p>
     {:else}
-        <p class="text-md">{placeholder || 'Upload'}</p>
+        <p>{placeholder || 'Upload'}</p>
     {/if}
     </button>
-
-
 </div>
-
-<style>
-    .big{
-        padding: 2rem;
-    }
-
-    .normal{
-        padding: 0.5rem;
-        text-wrap: nowrap;
-    }
-
-    .filled{
-        background-color: var(--color-surface-active);
-    }
-</style>

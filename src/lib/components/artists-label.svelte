@@ -1,16 +1,30 @@
 <script lang="ts">
     import { goto } from "$app/navigation";
-    import { currentSong } from "$lib/stores/player";
     import { viewMode } from "$lib/stores/viewMode";
     import Marquee from "./marquee.svelte";
 
+    type Size = 'small' | 'default' | 'big'
+    type Color = 'default' | 'colorful' | 'contrast'
+
     interface Props{
         artists: {id: string, name: string}[],
-        size?: 'small' | 'default' | 'big'
-        color?: 'default' | 'colorful' | 'contrast'
+        size?: Size
+        color?: Color
     }
 
     let {artists, size = 'default', color = 'default'}: Props = $props()
+
+    const sizes: Record<Size, string> = {
+        small: 'text-xs',
+        default: 'text-sm',
+        big: 'text-xl',
+    }
+
+    const colors: Record<Color, string> = {
+        default: 'text-subheading',
+        colorful: 'text-(--colorful)',
+        contrast: 'text-(--colorful-muted)',
+    }
 
     async function onClickArtist(artistId: string){
         viewMode.set('default')
@@ -23,39 +37,10 @@
         {#each artists as artist}
         <button
         onclick={() => onClickArtist(artist.id)}
-        class="cursor-pointer hover:underline text-subheading not-last:after:content-[',']"
-        class:default={size === 'default'}
-        class:small={size === 'small'}
-        class:big={size === 'big'}
-        class:colorful={color === 'colorful'}
-        class:contrast={color === 'contrast'}
-        style:--colorful={$currentSong?.colors.vibrant ?? ''}
-        style:--contrast={$currentSong?.colors.muted ?? ''}
+        class={["cursor-pointer hover:underline not-last:after:content-[',']", sizes[size], colors[color]]}
         >
             {artist.name}
         </button>
         {/each}
     </div>
 </Marquee>
-
-<style>
-    .default{
-        font-size: 0.875rem;
-    }
-
-    .small{
-        font-size: 0.75rem;
-    }
-
-    .big{
-        font-size: 1.25rem;
-    }
-
-    .colorful{
-       color: var(--colorful); 
-    }
-
-    .contrast{
-       color: var(--contrast); 
-    }
-</style>

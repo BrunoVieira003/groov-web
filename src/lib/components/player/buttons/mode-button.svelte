@@ -3,40 +3,22 @@
     import repeatOffIcon from "$lib/assets/icons/repeat-off.svg?raw"
     import repeatAllIcon from "$lib/assets/icons/repeat-all.svg?raw"
     import repeatOneIcon from "$lib/assets/icons/repeat-one.svg?raw"
+
+    const modes = {
+        "repeat-off": { title: "No repeat", icon: repeatOffIcon, next: "repeat-all" },
+        "repeat-all": { title: "Repeat all", icon: repeatAllIcon, next: "repeat-one" },
+        "repeat-one": { title: "Repeat one", icon: repeatOneIcon, next: "repeat-off" },
+    } as const
+
+    let mode = $derived(modes[$songQueue.loopMode])
 </script>
 
-{#if $songQueue.loopMode === "repeat-off"}
-    <button
-        class="cursor-pointer"
-        title="No repeat"
-        onclick={() => ($songQueue.loopMode = "repeat-all")}
-    >
-        <div class="size-6 text-heading">
-            {@html repeatOffIcon}
-        </div>
-    </button>
-{/if}
-
-{#if $songQueue.loopMode === "repeat-all"}
-    <button
-        class="cursor-pointer"
-        title="Repeat all"
-        onclick={() => ($songQueue.loopMode = "repeat-one")}
-    >
-        <div class="size-6 text-heading">
-            {@html repeatAllIcon}
-        </div>
-    </button>
-{/if}
-
-{#if $songQueue.loopMode === "repeat-one"}
-    <button
-        class="cursor-pointer"
-        title="Repeat one"
-        onclick={() => ($songQueue.loopMode = "repeat-off")}
-    >
-        <div class="size-6 text-heading">
-            {@html repeatOneIcon}
-        </div>
-    </button>
-{/if}
+<button
+    class="btn-icon"
+    title={mode.title}
+    onclick={() => ($songQueue.loopMode = mode.next)}
+>
+    <div class="size-6">
+        {@html mode.icon}
+    </div>
+</button>

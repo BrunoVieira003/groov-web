@@ -1,11 +1,12 @@
 import { page } from "$app/state"
 import type { Attachment } from "svelte/attachments"
 
+function section(pathname: string) {
+    return pathname.split('/')[1] ?? ''
+}
+
 export const activeLink: Attachment<HTMLAnchorElement> = (element) => {
-    element.ariaCurrent= page.url.pathname === element.href ? 'page' : null
-    if(element.href === page.url.href){
-        element.classList.add('active-link')
-    }else{
-        element.classList.remove('active-link')
-    }
+    const active = section(new URL(element.href).pathname) === section(page.url.pathname)
+    element.ariaCurrent = active ? 'page' : null
+    element.classList.toggle('active-link', active)
 }

@@ -1,60 +1,35 @@
 <script lang="ts">
     import { type Snippet } from "svelte";
-    import type { PageProps } from "../$types";
-    import activeTab from "$lib/stores/activeTab";
+    import { page } from "$app/state";
+    import PageHeader from "$lib/components/page-header.svelte";
     import libraryIcon from "$lib/assets/icons/library.svg?raw"
     import appearanceIcon from "$lib/assets/icons/appearance.svg?raw"
 
-    let { children }: PageProps & { children: Snippet } = $props()
+    let { children }: { children: Snippet } = $props()
 
-    
+    const tabs = [
+        { href: "/settings/appearance", label: "Appearance", icon: appearanceIcon },
+        { href: "/settings/library", label: "Library", icon: libraryIcon },
+    ]
 </script>
 
-<h1
-    class="page-title w-full text-center sm:text-start sm:mx-auto text-heading"
->
-    Settings
-</h1>
+<PageHeader title="Settings"/>
 
-<div class="flex w-full sm:text-start sm:mx-auto gap-2">
-    <div class="flex flex-col gap-4 p-2 h-fit sticky top-0 border border-border rounded-lg">
-        <a 
-        href="/settings/appearance"
-        class="tab-item"
-        class:active={$activeTab === 'appearance'}
-        >
-            <div class="size-6">{@html appearanceIcon}</div>
-            Appearance
-        </a>
-
-        <a 
-        href="/settings/library" 
-        class="tab-item"
-        class:active={$activeTab === 'library'}
-        >
-            <div class="size-6">{@html libraryIcon}</div>
-            Library
-        </a>
-    </div>
-
+<div class="flex not-sm:flex-col w-full gap-4">
+    <nav class="flex sm:flex-col gap-2 p-2 h-fit sm:sticky top-0 border border-border rounded-lg">
+        {#each tabs as tab (tab.href)}
+            <a
+                href={tab.href}
+                aria-current={page.url.pathname === tab.href ? "page" : undefined}
+                class="flex items-center gap-2 px-3 py-4 rounded-lg text-subheading transition-colors hover:bg-bg-hover hover:text-heading aria-[current=page]:bg-bg-active aria-[current=page]:text-heading"
+            >
+                <div class="size-6">{@html tab.icon}</div>
+                {tab.label}
+            </a>
+        {/each}
+    </nav>
 
     <div class="p-4 border border-border rounded-lg w-full">
         {@render children()}
     </div>
 </div>
-
-<style>
-    .tab-item{
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        text-align: center;
-        padding: 1rem 0.5rem;
-        border-radius: 10px;
-        color: var(--color-subheading);
-    }
-
-    .active{
-        background-color: var(--color-bg-active);
-    }
-</style>

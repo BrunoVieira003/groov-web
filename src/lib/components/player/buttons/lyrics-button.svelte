@@ -9,4 +9,6 @@
     }
 </script>
 
-<button class="cursor-pointer size-5 text-heading" onclick={gotoLyrics}>{@html lyricsIcon}</button>
+<button class="btn-icon" title="Lyrics" onclick={gotoLyrics}>
+    <div class="size-6">{@html lyricsIcon}</div>
+</button>

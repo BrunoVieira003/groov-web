@@ -134,9 +134,7 @@
 <svelte:window bind:innerWidth={windowWidth} />
 
 <div class="relative flex flex-col w-full">
-    <div
-        class="w-full grid grid-cols-1 md:grid-cols-[3.5ch_2fr_1fr_1fr] items-center justify-start gap-6 p-4 text-legend"
-    >
+    <div class="song-grid w-full text-legend">
         <p class="hidden md:block text-center">#</p>
         <p class="font-bold text-xs">TITLE</p>
         {#if collection?.type !== "album"}

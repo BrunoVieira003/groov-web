@@ -34,8 +34,7 @@
 </div>
 
 <div
-    class="h-3/28 text-white flex items-center justify-center lg:justify-evenly w-full px-2 sm:px-10 lg:px-30 gap-2 sm:gap-4 py-10 bottom-0 border-t border-border bg-surface"
-    style="--colorful: {$currentSong?.colors.vibrant};"
+    class="player-bar text-heading"
     transition:fly={{ duration: 200, y: 100 }}
 >
     <div
@@ -44,13 +43,13 @@
         <img
             src={coverArtURL}
             alt="cover_art"
-            class="size-16 aspect-square rounded object-cover"
+            class="cover size-16 rounded-lg"
             {@attach fallbackImage}
         />
         <div class="w-full overflow-hidden">
             <Marquee
                 ><a
-                    class="colorful font-bold text-md w-fit hover:cursor-pointer hover:underline"
+                    class="text-(--colorful) font-bold text-base w-fit hover:underline"
                     href="/playing">{$currentSong?.title}</a
                 ></Marquee
             >
@@ -95,9 +94,3 @@
         <Volume />
     </div>
 </div>
-
-<style>
-    .colorful {
-        color: var(--colorful);
-    }
-</style>

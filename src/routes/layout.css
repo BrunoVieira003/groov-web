@@ -9,10 +9,9 @@
     font-display: swap;
 }
 
-
-
 @theme {
     /* Accent */
+    --color-brand: #a21894;
     --color-accent: hsl(291, 74%, 40%);
     --color-accent-hover: hsl(291, 74%, 50%);
     --color-accent-soft: hsl(291, 74%, 40% / 16%);
@@ -25,7 +24,7 @@
     --color-surface: hsl(258, 12%, 11%);
     --color-surface-hover: hsl(258, 12%, 26%);
     --color-surface-active: hsl(258, 12%, 36%);
-    
+
     /* Text */
     --color-heading: hsl(0, 0%, 92%);
     --color-highlight: hsl(0, 0%, 100%);
@@ -48,12 +47,42 @@
     --shadow-soft: 0 2px 10px -2px hsl(260 40% 2% / 45%);
     --shadow-elevated: 0 16px 40px -12px hsl(260 40% 2% / 65%);
     --shadow-glow: 0 12px 36px -10px hsl(291 74% 44% / 55%);
+    --shadow-cover:
+        0 0 3px hsl(0 0% 0% / 5%),
+        0 0 12px hsl(0 0% 0% / 10%),
+        0 0 28px hsl(0 0% 0% / 20%),
+        0 0 49px hsl(0 0% 0% / 40%);
 }
 
 body{
     background-color: var(--color-background);
     font-family: "Google Sans Flex", sans-serif;
-    color: var(--color-text-content);
+    color: var(--color-content);
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    border-radius: 100px;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--color-border);
+    border-radius: 100px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-border-hover);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-border) transparent;
+    }
 }
 
 .soft-accent-gradient{
@@ -63,11 +92,11 @@ body{
 }
 
 .active-link{
-    color: var(--color-accent); 
+    color: var(--color-accent);
 }
 
-.page-title{
-    @apply text-5xl mb-6;
+.cover-glow{
+    box-shadow: 0 0 300px 0 var(--glow, hsl(0 0% 100% / 30%));
 }
 
 .slider{
@@ -84,32 +113,73 @@ body{
 }
 
 .range-slider{
-    @apply appearance-none w-full h-2 absolute outline-none left-0;
-    border-radius: 3px;
+    @apply appearance-none w-full h-2 absolute outline-none left-0 rounded-full;
 
     &::-webkit-slider-thumb{
-        @apply appearance-none size-4.5 z-3;
+        @apply appearance-none size-4 z-3;
     }
 }
 
 .slider-thumb{
-    @apply absolute size-4.5 z-3 rounded-full;
+    @apply absolute size-4 z-3 rounded-full;
     display: none;
     transform: translateY(calc(-50% + calc(var(--spacing) * 1)));
-    left: calc(var(--spacing) * -1.5);
 }
 
 .progress{
-    @apply appearance-none w-full h-2 absolute outline-none left-0 pointer-events-none select-none;
-    border-radius: 3px;
+    @apply appearance-none w-full h-2 absolute outline-none left-0 pointer-events-none select-none rounded-full;
 }
 
-.white-glow{
-    -webkit-box-shadow:0px 0px 300px 0px rgba(255,255,255,0.3);
-    -moz-box-shadow: 0px 0px 300px 0px rgba(255,255,255,0.3);
-    box-shadow: 0px 0px 300px 0px rgba(255,255,255,0.3);
+@utility gutter {
+    @apply px-4 sm:px-10 lg:px-30;
 }
 
-.dev-responsive{
-    @apply bg-red-400 sm:bg-orange-400 md:bg-yellow-300 lg:bg-green-300 xl:bg-blue-400 2xl:bg-purple-400
+@layer components {
+    .btn{
+        @apply inline-flex items-center justify-center gap-2 w-fit px-3 py-2 rounded-md cursor-pointer transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+    }
+
+    .btn-primary{
+        @apply bg-accent text-accent-content hover:bg-accent-hover;
+    }
+
+    .btn-secondary{
+        @apply bg-surface text-heading border border-border hover:bg-surface-hover;
+    }
+
+    .btn-ghost{
+        @apply text-heading hover:bg-surface-hover;
+    }
+
+    .btn-icon{
+        @apply cursor-pointer text-heading hover:text-highlight transition-colors;
+    }
+
+    .input{
+        @apply bg-surface text-heading placeholder:text-legend py-2 px-3 rounded-md outline-none border border-border focus:bg-surface-active;
+    }
+
+    .dropzone{
+        @apply flex items-center justify-center bg-surface hover:bg-surface-hover text-legend font-semibold rounded-lg border-2 border-dashed border-border cursor-pointer;
+    }
+
+    .menu{
+        @apply flex flex-col p-1 bg-surface border border-border rounded-lg shadow-elevated;
+    }
+
+    .menu-item{
+        @apply flex items-center justify-between w-full px-4 py-2 rounded-md text-heading text-start hover:bg-surface-hover cursor-pointer;
+    }
+
+    .cover{
+        @apply aspect-square shrink-0 object-cover;
+    }
+
+    .song-grid{
+        @apply grid grid-cols-1 md:grid-cols-[3.5ch_2fr_1fr_1fr] items-center justify-start gap-6 p-4;
+    }
+
+    .player-bar{
+        @apply gutter h-3/28 flex items-center justify-center lg:justify-evenly w-full gap-2 sm:gap-4 py-10 border-t border-border bg-surface;
+    }
 }

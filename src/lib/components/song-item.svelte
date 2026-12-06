@@ -42,9 +42,8 @@
 </script>
 
 <div
-    class="grid grid-cols-1 md:grid-cols-[3.5ch_2fr_1fr_1fr] items-center justify-start gap-6 p-4 text-subheading hover:bg-bg-hover data-[active=true]:bg-bg-active data-[active=true]:text-heading"
+    class="song-grid text-subheading hover:bg-bg-hover data-[active=true]:bg-bg-active data-[active=true]:text-heading"
     data-active={song.id === $currentSong?.id}
-    style="--colorful: {$currentSong?.colors.vibrant};"
     oncontextmenu={onContextMenu}
     {draggable}
     data-index={index}
@@ -63,7 +62,7 @@
         <img
             src="{API_URL}/songs/{song.id}/cover"
             alt="album_cover_art"
-            class="aspect-square! self-center size-12 rounded-xl object-cover"
+            class="cover size-12 rounded-lg"
             {@attach fallbackImage}
         />
         <PlayButton
@@ -74,7 +73,7 @@
             <Marquee>
                 <p
                     data-active={song.id === $currentSong?.id}
-                    class="font-bold text-md text-heading data-[active=true]:text-(--colorful)"
+                    class="font-bold text-base text-heading data-[active=true]:text-(--colorful)"
                 >
                     {song.title}
                 </p>
@@ -99,23 +98,3 @@
         <p class="justify-self-end text-sm">{formatSongTime(song.duration)}</p>
     {/if}
 </div>
-
-<style>
-    ::-webkit-scrollbar {
-        width: 8px;
-        height: 8px;
-    }
-
-    ::-webkit-scrollbar-track {
-        border-radius: 100px;
-    }
-
-    ::-webkit-scrollbar-thumb {
-        background-color: var(--color-border);
-        border-radius: 100px;
-    }
-
-    ::-webkit-scrollbar-thumb:hover {
-        background-color: var(--color-border-hover);
-    }
-</style>

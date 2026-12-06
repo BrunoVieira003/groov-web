@@ -8,11 +8,10 @@
     }
 
     let {paused, ...props}: PropsType = $props()
-
 </script>
 
-<button {...props} class="cursor-pointer">
-    <div class="text-heading size-7.5">
+<button {...props} class="btn-icon" title={paused ? "Play" : "Pause"}>
+    <div class="size-7.5">
     {#if paused}
         {@html playIcon}
     {:else}

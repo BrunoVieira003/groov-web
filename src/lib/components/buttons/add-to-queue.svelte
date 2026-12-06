@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { songQueue, type Collection } from "$lib/stores/queue";
+    import { songQueue } from "$lib/stores/queue";
     import addToQueueIcon from '$lib/assets/icons/add-queue.svg?raw'
     import type Song from "$lib/types/song";
 
@@ -16,10 +16,7 @@
     }
 </script>
 
-<button
-class="flex items-center w-fit not-sm:mx-auto not-sm:mt-6 gap-2 py-1.5 px-2 rounded-md sm:mb-6 text-heading cursor-pointer hover:bg-bg-hover"
-onclick={handleAddToQueue}
->
+<button class="btn btn-ghost gap-1 py-1.5 pl-2 pr-3" onclick={handleAddToQueue}>
     <div class="size-7">
         {@html addToQueueIcon}
     </div>

@@ -57,16 +57,9 @@
             {#if title}
                 <h2 id={titleId} class="shrink-0 text-heading text-xl px-4 py-2 border-b border-border">{title}</h2>
             {/if}
-            <div class="modal-body flex-1 min-h-0 overflow-y-auto p-4">
+            <div class="flex-1 min-h-0 overflow-y-auto p-4">
                 {@render children()}
             </div>
         </div>
     </div>
 {/if}
-
-<style>
-    .modal-body{
-        scrollbar-width: thin;
-        scrollbar-color: var(--color-border) transparent;
-    }
-</style>

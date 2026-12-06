@@ -8,6 +8,6 @@
     let { children }: Props = $props()
 </script>
 
-<div class="flex flex-col w-full max-h-155">
+<div class="flex flex-col w-full">
     {@render children()}
 </div>

@@ -144,14 +144,17 @@
 <Toaster position="top-end" />
 
 {#snippet emptyPlayer()}
-    <div
-        class="h-3/28 text-heading flex items-center justify-center lg:justify-evenly w-full px-2 sm:px-10 lg:px-20 sm:gap-4 py-10 bottom-0 border-t border-border bg-surface"
-    >
+    <div class="player-bar text-heading">
         <p class="font-bold">{randomNoSongPhrases()}</p>
     </div>
 {/snippet}
 
-<div class="flex w-full">
+<div
+    class="flex w-full"
+    style:--colorful={$currentSong?.colors.vibrant}
+    style:--colorful-light={$currentSong?.colors.lightVibrant}
+    style:--colorful-muted={$currentSong?.colors.muted}
+>
     {#if $viewMode === "default" && $menuOption === 'sidemenu'}
         <Sidemenu/>
     {/if}
@@ -159,7 +162,7 @@
         {#if $viewMode === "default" && $menuOption === 'header'}
             <Header />
         {/if}
-        <div class="soft-accent-gradient relative overflow-y-auto w-full lg:px-40 flex-1 bg-background bg-linear-to-b from-accent/5 to-background to-20% mb-2 pt-4">
+        <div class="soft-accent-gradient gutter relative overflow-y-auto w-full flex-1 mb-2 pt-4">
             {@render children()}
         </div>
         {#if $currentSong}
@@ -176,23 +179,3 @@
 
 <TaskList />
 <AddToPlaylistModal />
-
-<style>
-    ::-webkit-scrollbar {
-        width: 8px;
-        height: 8px;
-    }
-
-    ::-webkit-scrollbar-track {
-        border-radius: 100px;
-    }
-
-    ::-webkit-scrollbar-thumb {
-        background-color: var(--color-border);
-        border-radius: 100px;
-    }
-
-    ::-webkit-scrollbar-thumb:hover {
-        background-color: var(--color-border-hover);
-    }
-</style>

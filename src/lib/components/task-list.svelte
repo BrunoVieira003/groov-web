@@ -5,13 +5,13 @@
     import checkIcon from "$lib/assets/icons/check.svg?raw"
 </script>
 
-<div class="flex flex-col absolute top-20 right-10 w-100 h-fit gap-4">
+<div class="flex flex-col fixed z-40 top-20 right-4 sm:right-10 w-[calc(100%-2rem)] sm:w-100 h-fit gap-4">
     {#each $runningTasks as task (task.id)}
-        <div class="bg-surface h-fit w-full p-4 rounded" transition:slide={{axis: 'y'}}>
+        <div class="flex flex-col gap-3 bg-surface h-fit w-full p-4 rounded-lg border border-border shadow-elevated" transition:slide={{axis: 'y'}}>
             <div class="flex justify-between items-center">
-                <p>{task.label}</p>
+                <p class="text-heading">{task.label}</p>
                 {#if task.status === 'done'}
-                    <div transition:fade class="size-5 text-white">
+                    <div transition:fade class="size-5 text-success">
                         {@html checkIcon}
                     </div>
                 {/if}

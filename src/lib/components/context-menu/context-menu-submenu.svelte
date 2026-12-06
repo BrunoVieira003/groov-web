@@ -15,14 +15,13 @@
 </script>
 
 
-<button class="relative text-heading" onmouseenter={() => active = true} onmouseleave={() => active = false}>
-    <div class={["flex w-full items-center justify-between px-4 py-2 rounded-md bg-surface hover:bg-surface-hover cursor-pointer text-heading", labelClass]}>
+<button class="relative" onmouseenter={() => active = true} onmouseleave={() => active = false}>
+    <div class={["menu-item", labelClass]}>
         <p>{label}</p>
         <div class="size-4">{@html RightArrowIcon}</div>
     </div>
     {#if active}
-        
-        <div class="absolute bg-surface rounded-lg align-middle right-0 top-0 translate-x-full border border-border">
+        <div class="menu absolute right-0 top-0 translate-x-full">
             {@render children()}
         </div>
     {/if}

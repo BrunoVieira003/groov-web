@@ -29,14 +29,14 @@
     <div class="flex items-center gap-4 min-w-0">
         <img
         src="{API_URL}/playlists/{playlist.id}/cover"
-        alt="album_cover_art"
-        class="aspect-square! self-center size-12 shrink-0 rounded-xl object-cover"
+        alt="playlist_cover_art"
+        class="cover size-12 rounded-lg"
         {@attach fallbackImage}
         >
-        <p class="text-subheading truncate">{playlist.title}</p>
+        <p class="text-heading font-bold truncate">{playlist.title}</p>
     </div>
     {#if deletable}
-        <button class="text-heading cursor-pointer bg-surface hover:bg-surface-hover hover:text-danger p-2 rounded-md" onclick={(e) => deletePlaylist(e, playlist.id || '')}>
+        <button class="btn btn-ghost p-2 hover:text-danger" title="Remove playlist" onclick={(e) => deletePlaylist(e, playlist.id || '')}>
             {@html trashIcon}
         </button>
     {/if}

@@ -30,8 +30,6 @@
 
 <div
     class="absolute top-0 h-full flex flex-col items-center justify-evenly w-full py-10 bg-background"
-    style:--colorful={$currentSong?.colors.vibrant}
-    style:--colorful-contrast={$currentSong?.colors.lightVibrant}
     transition:fly={{ duration: 100 }}
 >
     <div class="absolute bottom-0 w-full h-1/2">
@@ -50,7 +48,7 @@
             <img
                 src={coverArtURL}
                 alt="cover_art"
-                class="size-100 aspect-square rounded-lg object-cover"
+                class="cover size-100 rounded-xl"
                 {@attach fallbackImage}
             />
         {/if}
@@ -78,7 +76,7 @@
                 {#if $albumLayout === "default"}
                     <Marquee>
                         <p
-                            class="text-(--colorful-contrast) font-bold text-5xl text-shadow-lg"
+                            class="text-(--colorful-light) font-bold text-5xl text-shadow-lg"
                         >
                             {$currentSong?.title}
                         </p>

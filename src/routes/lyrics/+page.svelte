@@ -91,19 +91,19 @@
 {:else if hasLyrics}
     {#if synced}
         {#if isScrollFree}
-            <button onclick={() => isScrollFree = false} class="sticky top-11/12 left-1/2 -translate-x-1/2 bg-surface text-highlight border border-border shadow shadow-shadow px-4 py-2 rounded-full font-bold cursor-pointer text-xl">Sync</button>
+            <button onclick={() => isScrollFree = false} class="btn btn-secondary sticky top-11/12 left-1/2 -translate-x-1/2 z-10 px-4 rounded-full font-bold text-xl shadow-soft">Sync</button>
         {/if}
         <div
             onwheel={() => {isScrollFree = true}}
             class="flex flex-col items-center gap-8"
-            style="--colorful: {$currentSong?.colors.vibrant}"
         >
             {#each syncedLyrics as lyric, line}
                 <button
                     bind:this={syncedElements[line]}
-                    class="w-fit text-4xl text-legend transition-all cursor-pointer"
-                    class:active={currentLine === line}
-                    class:neighbor={currentLine === line+1 || currentLine === line-1}
+                    class={[
+                        "w-fit transition-all cursor-pointer",
+                        currentLine === line ? "text-5xl text-(--colorful)" : "text-4xl text-legend hover:text-subheading",
+                    ]}
                     onclick={() => {currentTime.set(lyric.time); isScrollFree = false}}
                 >
                     {lyric.text}
@@ -120,10 +120,3 @@
         <h2 class="text-5xl text-heading">No lyrics for this song</h2>
     </div>
 {/if}
-
-<style>
-    .active {
-        color: var(--colorful);
-        font-size: 3rem;
-    }
-</style>
