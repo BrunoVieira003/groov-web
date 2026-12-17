@@ -52,7 +52,12 @@ export function trackTask(taskType: TaskType, id: string, label: string) {
                 break
 
             case 'failed':
-                task.status = "failed"
+                runningTasks.update((state) => {
+                    task.status = 'failed'
+                    const index = state.findIndex(t => t.id === task.id)
+                    state[index] = task
+                    return state
+                })
                 events.close()
                 break
         }

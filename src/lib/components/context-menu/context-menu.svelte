@@ -4,7 +4,7 @@
     import { tick } from "svelte";
     import { fade } from "svelte/transition";
 
-    export type ContextAction = { label: string; cmd: Function };
+    export type ContextAction = { label: string; cmd: Function; icon?: string };
 
     interface PropsType {
         actions: ContextAction[];
@@ -74,8 +74,11 @@
                     action.cmd();
                     afterExecute();
                 }}
-                class="menu-item"
+                class={["menu-item", action.icon && "justify-start gap-3"]}
             >
+                {#if action.icon}
+                    <span class="size-5 shrink-0 text-subheading">{@html action.icon}</span>
+                {/if}
                 {action.label}
             </button>
         {/each}

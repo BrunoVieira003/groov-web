@@ -19,6 +19,11 @@
         targetedTrackIndex,
     } from "$lib/stores/songAction";
     import { API_URL } from "$lib";
+    import { goto } from "$app/navigation";
+    import nextIcon from "$lib/assets/icons/next.svg?raw";
+    import addToQueueIcon from "$lib/assets/icons/add-queue.svg?raw";
+    import addToPlaylistIcon from "$lib/assets/icons/add-to-playlist.svg?raw";
+    import goToAlbumIcon from "$lib/assets/icons/go-to-album.svg?raw";
 
     interface props {
         collection?: Collection
@@ -45,6 +50,7 @@
     let actions = $derived<ContextAction[]>([
         {
             label: "Play next",
+            icon: nextIcon,
             cmd: () => {
                 songQueue.playNext($targetedSong);
                 toast.success("Song added to queue");
@@ -52,6 +58,7 @@
         },
         {
             label: "Add to the queue",
+            icon: addToQueueIcon,
             cmd: () => {
                 songQueue.addToQueue($targetedSong);
                 toast.success("Song added to queue");
@@ -59,8 +66,17 @@
         },
         {
             label: "Add to playlist...",
+            icon: addToPlaylistIcon,
             cmd: () => addToPlaylistTarget.set($targetedSong),
         },
+    
+        ...($targetedSong?.album?.id && !(collection?.type === "album" && collection.id === $targetedSong.album.id)
+            ? [{
+                label: "Go to album",
+                icon: goToAlbumIcon,
+                cmd: () => goto(`/albums/${$targetedSong.album.id}`),
+            }]
+            : []),
         ...extraActions,
     ]);
 

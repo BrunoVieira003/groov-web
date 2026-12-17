@@ -9,6 +9,7 @@
     import PageHeader from "$lib/components/page-header.svelte";
     import SearchFilter from "$lib/components/search-filter.svelte";
     import { formatCount } from "$lib/formatters/count";
+    import addIcon from "$lib/assets/icons/add.svg?raw";
 
     let { data }: PageProps = $props()
 
@@ -35,7 +36,10 @@
 </PageHeader>
 <form method="POST" class="flex not-sm:flex-col items-stretch gap-2 mb-4" onsubmit={handleCreate}>
     <input type="text" name="title" placeholder="Your playlist name" bind:value={title} class="input w-full sm:w-72">
-    <button type="submit" class="btn btn-primary not-sm:w-full">Create</button>
+    <button type="submit" class="btn btn-primary gap-1 pl-2 not-sm:w-full">
+        <span class="size-5">{@html addIcon}</span>
+        Create
+    </button>
 </form>
 <PlaylistList>
     {#each data.playlists as playlist (playlist.id)}

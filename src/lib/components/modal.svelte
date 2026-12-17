@@ -2,6 +2,7 @@
     import type { Snippet } from "svelte";
     import { fade, scale } from "svelte/transition";
     import { portal } from "$lib/plugins/portal";
+    import closeIcon from "$lib/assets/icons/close.svg?raw";
 
     interface PropsType{
         children: Snippet
@@ -55,7 +56,12 @@
             transition:scale={{ duration: 100, start: 0.95 }}
         >
             {#if title}
-                <h2 id={titleId} class="shrink-0 text-heading text-xl px-4 py-2 border-b border-border">{title}</h2>
+                <div class="shrink-0 flex items-center justify-between gap-4 pl-4 pr-2 py-2 border-b border-border">
+                    <h2 id={titleId} class="text-heading text-xl">{title}</h2>
+                    <button type="button" class="btn btn-ghost p-1.5" title="Close" aria-label="Close" onclick={hide}>
+                        <span class="size-5">{@html closeIcon}</span>
+                    </button>
+                </div>
             {/if}
             <div class="flex-1 min-h-0 overflow-y-auto p-4">
                 {@render children()}

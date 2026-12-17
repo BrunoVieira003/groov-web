@@ -40,8 +40,8 @@
     }
 
     const actions: ContextAction[] = [
-        {label: 'Go to artist', cmd: goToArtist},
-        {label: 'Play album', cmd: playAlbum},
+        {label: 'Go to artist', icon: ArtistIcon, cmd: goToArtist},
+        {label: 'Play album', icon: playIcon, cmd: playAlbum},
     ]
 </script>
 

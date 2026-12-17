@@ -7,6 +7,7 @@
     import { invalidateAll } from "$app/navigation";
     import { fallbackImage } from "$lib/plugins/fallbackImage";
     import EditIcon from "$lib/assets/icons/edit.svg?raw";
+    import removeFromPlaylistIcon from "$lib/assets/icons/remove-from-playlist.svg?raw";
     import { editable } from "$lib/plugins/editable";
     import Modal from "$lib/components/modal.svelte";
     import { applyAction, enhance } from "$app/forms";
@@ -148,7 +149,7 @@
 {collection}
 tracks={data.playlist?.songs || []}
 extraActions={[
-    {label: 'Remove from playlist', cmd: () => removeFromPlaylist(data.playlist?.id)}
+    {label: 'Remove from playlist', icon: removeFromPlaylistIcon, cmd: () => removeFromPlaylist(data.playlist?.id)}
 ]}
 />
 

@@ -8,6 +8,7 @@
     import { targetedTrackIndex } from "$lib/stores/songAction";
     import toast from "svelte-hot-french-toast";
     import { API_URL } from "$lib";
+    import removeFromQueueIcon from "$lib/assets/icons/remove-from-queue.svg?raw";
 
     let coverArtURL = $derived.by(() => {
         if (!$currentSong) {
@@ -79,7 +80,7 @@
             <SongList
                 collection={$songQueue.collection}
                 tracks={$songQueue.tracks}
-                extraActions={[{label: 'Remove from queue', cmd: removeFromQueue}]}
+                extraActions={[{label: 'Remove from queue', icon: removeFromQueueIcon, cmd: removeFromQueue}]}
             />
         </div>
     </div>
