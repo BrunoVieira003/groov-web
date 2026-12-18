@@ -9,7 +9,7 @@
     
     let {min, max, value = $bindable(min), interactive = false}: Props = $props()
 
-    let progress = $derived(Math.floor((value / max) * 100));
+    let progress = $derived(max > min ? Math.floor(((value - min) / (max - min)) * 100) : 0);
 </script>
 
 <div class="slider w-full h-fit">

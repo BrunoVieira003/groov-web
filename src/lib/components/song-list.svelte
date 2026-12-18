@@ -1,23 +1,15 @@
 <script lang="ts">
     import type Song from "$lib/types/song";
-    import { songQueue, type Collection } from "$lib/stores/queue";
+    import { songQueue, type Collection } from "$lib/state/queue.svelte";
     import toast from "svelte-hot-french-toast";
     import { invalidateAll } from "$app/navigation";
-    import {
-        currentSong,
-        currentTime,
-        togglePlay,
-    } from "$lib/stores/player";
+    import { player } from "$lib/state/player.svelte";
     import SongItem from "./song-item.svelte";
     import { setCollection } from "$lib/contexts/collection-context";
     import ContextMenu, {
         type ContextAction,
     } from "./context-menu/context-menu.svelte";
-    import {
-        addToPlaylistTarget,
-        targetedSong,
-        targetedTrackIndex,
-    } from "$lib/stores/songAction";
+    import { songAction } from "$lib/state/songAction.svelte";
     import { API_URL } from "$lib";
     import { goto } from "$app/navigation";
     import nextIcon from "$lib/assets/icons/next.svg?raw";
@@ -52,7 +44,8 @@
             label: "Play next",
             icon: nextIcon,
             cmd: () => {
-                songQueue.playNext($targetedSong);
+                if (!songAction.song) return;
+                songQueue.playNext(songAction.song);
                 toast.success("Song added to queue");
             },
         },
@@ -60,29 +53,30 @@
             label: "Add to the queue",
             icon: addToQueueIcon,
             cmd: () => {
-                songQueue.addToQueue($targetedSong);
+                if (!songAction.song) return;
+                songQueue.addToQueue(songAction.song);
                 toast.success("Song added to queue");
             },
         },
         {
             label: "Add to playlist...",
             icon: addToPlaylistIcon,
-            cmd: () => addToPlaylistTarget.set($targetedSong),
+            cmd: () => (songAction.addToPlaylistTarget = songAction.song ?? null),
         },
     
-        ...($targetedSong?.album?.id && !(collection?.type === "album" && collection.id === $targetedSong.album.id)
+        ...(songAction.song?.album?.id &&
+        !(collection?.type === "album" && collection.id === songAction.song.album.id)
             ? [{
                 label: "Go to album",
                 icon: goToAlbumIcon,
-                cmd: () => goto(`/albums/${$targetedSong.album.id}`),
+                cmd: () => goto(`/albums/${songAction.song?.album?.id}`),
             }]
             : []),
         ...extraActions,
     ]);
 
     function openContextMenu(e: MouseEvent, song: Song, index: number) {
-        targetedSong.set(song);
-        targetedTrackIndex.set(index);
+        songAction.target(song, index);
         contextMenu?.show(e);
     }
 
@@ -90,14 +84,14 @@
     let dragTo = $state<number | null>(null);
 
     function playItem(song: Song) {
-        if (song.id === $currentSong?.id) {
-            togglePlay();
+        if (song.id === player.currentSong?.id) {
+            player.togglePlay();
             return;
         }
 
         const songIndex = tracks.findIndex((s) => s.id === song.id);
         songQueue.playQueue(tracks, songIndex, collection);
-        currentTime.set(0);
+        player.currentTime = 0;
     }
 
     function dragStart(e: DragTargetEvent) {
@@ -113,7 +107,6 @@
         e.preventDefault();
 
         const currentIndex = e.currentTarget.dataset.index;
-        console.log(dragFrom, currentIndex);
 
         if (
             currentIndex !== undefined &&

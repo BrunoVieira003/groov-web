@@ -1,12 +1,12 @@
 <script lang="ts">
     import type { PageProps } from "./$types";
-    import type { Collection } from "$lib/stores/queue";
+    import type { Collection } from "$lib/state/queue.svelte";
     import PlayAll from "$lib/components/buttons/play-all.svelte";
     import SongList from "$lib/components/song-list.svelte";
-    import { albumLayout } from "$lib/stores/settings";
+    import { settings } from "$lib/state/settings.svelte";
     import Cassete from "$lib/components/cassete.svelte";
-    import { songQueue } from "$lib/stores/queue";
-    import { paused } from "$lib/stores/player";
+    import { songQueue } from "$lib/state/queue.svelte";
+    import { player } from "$lib/state/player.svelte";
     import { formatAlbumDuration } from "$lib/formatters/songTime";
     import { formatCount } from "$lib/formatters/count";
     import AddToQueue from "$lib/components/buttons/add-to-queue.svelte";
@@ -30,9 +30,9 @@
 
 <div
     class="w-full flex flex-col md:flex-row data-[layout=default]:flex-col gap-4 items-start"
-    data-layout={$albumLayout}
+    data-layout={settings.albumLayout}
 >
-    {#if $albumLayout === "default"}
+    {#if settings.albumLayout === "default"}
         <div class="flex not-sm:flex-col gap-6 mb-6 w-full">
             <img
                 src="{API_URL}/albums/{data.album?.id}/cover"
@@ -73,8 +73,8 @@
                     subtitle={data.album?.artist?.name || ""}
                     tagText={data.album?.year || ""}
                     color={data.album?.colors.vibrant}
-                    spinning={$songQueue.collection?.id === data.album?.id &&
-                        !$paused}
+                    spinning={songQueue.collection?.id === data.album?.id &&
+                        !player.paused}
                 />
             </div>
             <div class="flex gap-2 items-center">

@@ -1,4 +1,4 @@
-import type { Collection } from "$lib/stores/queue";
+import type { Collection } from "$lib/state/queue.svelte";
 import type Song from "$lib/types/song";
 import { createContext } from "svelte";
 

@@ -6,10 +6,10 @@
     import ArtistIcon from "$lib/assets/icons/artist.svg?raw";
     import { fallbackImage } from "$lib/plugins/fallbackImage";
     import type Song from "$lib/types/song";
-    import { songQueue } from "$lib/stores/queue";
+    import { songQueue } from "$lib/state/queue.svelte";
     import PlayButton from "../player/buttons/play-button.svelte";
     import playIcon from "$lib/assets/icons/play.svg?raw"
-    import { fly, slide } from "svelte/transition";
+    import { fly } from "svelte/transition";
     import { API_URL } from "$lib";
 
     let { album }: AlbumProps = $props();
@@ -50,7 +50,7 @@
 <button
     class="space-y-4 hover:bg-bg-hover p-4 rounded-md cursor-pointer"
     onclick={() => goto(`/albums/${album.id}`)}
-    oncontextmenu={contextMenu.show}
+    oncontextmenu={(e) => contextMenu?.show(e)}
     onmouseenter={() => isHovering = true}
     onmouseleave={() => isHovering = false}
     tabindex="-1"

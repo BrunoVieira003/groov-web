@@ -5,121 +5,103 @@
     import Header from "$lib/components/header.svelte";
     import { Toaster } from "svelte-hot-french-toast";
     import { API_URL } from "$lib";
-    import { songQueue } from "$lib/stores/queue";
-    import { viewMode } from "$lib/stores/viewMode";
+    import { songQueue } from "$lib/state/queue.svelte";
+    import { view } from "$lib/state/view.svelte";
     import FullPlayer from "$lib/components/player/full-player.svelte";
     import TaskList from "$lib/components/task-list.svelte";
     import { randomNoSongPhrases } from "$lib/plugins/phrases";
-    import {
-        currentSong,
-        currentTime,
-        volume,
-        duration,
-        paused,
-        togglePlay,
-        audioElement,
-    } from "$lib/stores/player";
-    import playlistStore from "$lib/stores/playlistList";
-    import type { PageProps } from "./$types";
+    import { player } from "$lib/state/player.svelte";
     import type { Snippet } from "svelte";
     import type { Snapshot } from "@sveltejs/kit";
     import {
-        albumLayout,
-        audioVisualizer,
-        menuOption,
+        settings,
         type AlbumLayout,
         type AudioVisualizerOptions,
         type MenuOption,
-    } from "$lib/stores/settings";
+    } from "$lib/state/settings.svelte";
     import Sidemenu from "$lib/components/sidemenu.svelte";
     import AddToPlaylistModal from "$lib/components/add-to-playlist-modal.svelte";
 
-    let { children, data }: PageProps & { children: Snippet } = $props();
+    let { children }: { children: Snippet } = $props();
 
     let source = $state<HTMLSourceElement>();
 
     interface PersistedConfigs {
         layout: AlbumLayout;
         visualizer: AudioVisualizerOptions;
-        menuOption: MenuOption
+        menuOption: MenuOption;
     }
 
     export const snapshot: Snapshot<PersistedConfigs> = {
         capture: () => ({
-            layout: $albumLayout,
-            visualizer: $audioVisualizer,
-            menuOption: $menuOption
+            layout: settings.albumLayout,
+            visualizer: settings.audioVisualizer,
+            menuOption: settings.menuOption,
         }),
         restore: (stored) => {
-            albumLayout.set(stored.layout);
-            audioVisualizer.set(stored.visualizer);
-            menuOption.set(stored.menuOption)
+            settings.albumLayout = stored.layout;
+            settings.audioVisualizer = stored.visualizer;
+            settings.menuOption = stored.menuOption;
         },
     };
 
-    currentSong.subscribe((song) => {
-        if (!source || !song) return;
+    // Media Session is missing on some webviews (e.g. WebKitGTK on the desktop client),
+    // playback must not depend on it
+    const hasMediaSession = () =>
+        !!navigator.mediaSession && typeof MediaMetadata !== "undefined";
+
+    // <audio> has to be reloaded for a new <source> src to take effect
+    $effect(() => {
+        const song = player.currentSong;
+        const audio = player.element;
+        if (!source || !audio || !song) return;
 
         source.src = `${API_URL}/songs/${song.id}`;
-        $audioElement.load();
-
-        // Media Session is missing on some webviews (e.g. WebKitGTK on the desktop client),
-        // playback must not depend on it
-        if (navigator.mediaSession && typeof MediaMetadata !== "undefined") {
-            navigator.mediaSession.metadata = new MediaMetadata({
-                title: song.title,
-                artist: song.authors.map((a) => a.name).join(", "),
-                album: song.album ? song.album.title : "",
-                artwork: [{ src: `${API_URL}/songs/${song.id}/cover` }],
-            });
-
-            navigator.mediaSession.setActionHandler("pause", togglePlay);
-            navigator.mediaSession.setActionHandler(
-                "nexttrack",
-                songQueue.nextTrack,
-            );
-            navigator.mediaSession.setActionHandler(
-                "previoustrack",
-                songQueue.previousTrack,
-            );
-            navigator.mediaSession.setActionHandler(
-                "seekforward",
-                ({ seekOffset }) => ($currentTime += seekOffset ?? 5),
-            );
-            navigator.mediaSession.setActionHandler(
-                "seekbackward",
-                ({ seekOffset }) => ($currentTime -= seekOffset ?? 5),
-            );
-            navigator.mediaSession.setActionHandler(
-                "seekto",
-                ({ seekTime }) => {
-                    if (seekTime) {
-                        $currentTime = seekTime;
-                    }
-                },
-            );
-        }
-    });
-
-    function handleTrackEnd() {
-        songQueue.nextTrack();
-    }
-
-    let title = $derived.by(() => {
-        if ($currentSong) {
-            return (
-                $currentSong.title +
-                " - " +
-                $currentSong.authors.map((a) => a.name).at(0) +
-                " | Groov"
-            );
-        }
-
-        return "Groov";
+        audio.load();
     });
 
     $effect(() => {
-        playlistStore.set({ items: data.playlists || [] });
+        const song = player.currentSong;
+        if (!song || !hasMediaSession()) return;
+
+        navigator.mediaSession.metadata = new MediaMetadata({
+            title: song.title,
+            artist: song.authors.map((a) => a.name).join(", "),
+            album: song.album ? song.album.title : "",
+            artwork: [{ src: `${API_URL}/songs/${song.id}/cover` }],
+        });
+    });
+
+    // the handlers never change, so they are registered once instead of on every song
+    $effect(() => {
+        if (!hasMediaSession()) return;
+
+        navigator.mediaSession.setActionHandler("pause", player.togglePlay);
+        navigator.mediaSession.setActionHandler("nexttrack", songQueue.nextTrack);
+        navigator.mediaSession.setActionHandler(
+            "previoustrack",
+            songQueue.previousTrack,
+        );
+        navigator.mediaSession.setActionHandler(
+            "seekforward",
+            ({ seekOffset }) => (player.currentTime += seekOffset ?? 5),
+        );
+        navigator.mediaSession.setActionHandler(
+            "seekbackward",
+            ({ seekOffset }) => (player.currentTime -= seekOffset ?? 5),
+        );
+        navigator.mediaSession.setActionHandler("seekto", ({ seekTime }) => {
+            if (seekTime) {
+                player.currentTime = seekTime;
+            }
+        });
+    });
+
+    let title = $derived.by(() => {
+        const song = player.currentSong;
+        if (!song) return "Groov";
+
+        return `${song.title} - ${song.authors.map((a) => a.name).at(0)} | Groov`;
     });
 </script>
 
@@ -130,14 +112,14 @@
 
 <audio
     class="hidden"
-    bind:this={$audioElement}
-    bind:duration={$duration}
-    bind:currentTime={$currentTime}
-    bind:paused={$paused}
-    bind:volume={$volume}
+    bind:this={player.element}
+    bind:duration={player.duration}
+    bind:currentTime={player.currentTime}
+    bind:paused={player.paused}
+    bind:volume={player.volume}
     crossorigin="anonymous"
     autoplay
-    onended={handleTrackEnd}
+    onended={songQueue.nextTrack}
 >
     <source bind:this={source} />
 </audio>
@@ -151,22 +133,22 @@
 
 <div
     class="flex w-full"
-    style:--colorful={$currentSong?.colors.vibrant}
-    style:--colorful-light={$currentSong?.colors.lightVibrant}
-    style:--colorful-muted={$currentSong?.colors.muted}
+    style:--colorful={player.currentSong?.colors.vibrant}
+    style:--colorful-light={player.currentSong?.colors.lightVibrant}
+    style:--colorful-muted={player.currentSong?.colors.muted}
 >
-    {#if $viewMode === "default" && $menuOption === 'sidemenu'}
-        <Sidemenu/>
+    {#if view.mode === "default" && settings.menuOption === "sidemenu"}
+        <Sidemenu />
     {/if}
     <div class="flex flex-1 flex-col mx-auto h-dvh bg-transparent overflow-hidden">
-        {#if $viewMode === "default" && $menuOption === 'header'}
+        {#if view.mode === "default" && settings.menuOption === "header"}
             <Header />
         {/if}
         <div class="soft-accent-gradient gutter relative overflow-y-auto w-full flex-1 mb-2 pt-4">
             {@render children()}
         </div>
-        {#if $currentSong}
-            {#if $viewMode === "full"}
+        {#if player.currentSong}
+            {#if view.mode === "full"}
                 <FullPlayer />
             {:else}
                 <Player />

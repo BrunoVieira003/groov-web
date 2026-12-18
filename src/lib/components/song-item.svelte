@@ -1,7 +1,7 @@
 <script lang="ts">
     import { getCollection } from "$lib/contexts/collection-context";
     import { fallbackImage } from "$lib/plugins/fallbackImage";
-    import { currentSong, paused } from "$lib/stores/player";
+    import { player } from "$lib/state/player.svelte";
     import type Song from "$lib/types/song";
     import { fly } from "svelte/transition";
     import PlayButton from "./player/buttons/play-button.svelte";
@@ -43,7 +43,7 @@
 
 <div
     class="song-grid text-subheading hover:bg-bg-hover data-[active=true]:bg-bg-active data-[active=true]:text-heading"
-    data-active={song.id === $currentSong?.id}
+    data-active={song.id === player.currentSong?.id}
     oncontextmenu={onContextMenu}
     {draggable}
     data-index={index}
@@ -66,13 +66,13 @@
             {@attach fallbackImage}
         />
         <PlayButton
-            paused={!(song.id === $currentSong?.id) || $paused}
+            paused={!(song.id === player.currentSong?.id) || player.paused}
             onclick={onPlay}
         />
         <div class="flex flex-col w-full overflow-hidden">
             <Marquee>
                 <p
-                    data-active={song.id === $currentSong?.id}
+                    data-active={song.id === player.currentSong?.id}
                     class="font-bold text-base text-heading data-[active=true]:text-(--colorful)"
                 >
                     {song.title}

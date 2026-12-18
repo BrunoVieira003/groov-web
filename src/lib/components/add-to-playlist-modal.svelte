@@ -4,15 +4,15 @@
     import toast from "svelte-hot-french-toast";
     import Modal from "./modal.svelte";
     import PlaylistSelect from "./forms/playlist-select.svelte";
-    import { addToPlaylistTarget } from "$lib/stores/songAction";
+    import { songAction } from "$lib/state/songAction.svelte";
 
     // Single instance, mounted once in the root layout.
-    // Any song row opens it with `addToPlaylistTarget.set(song)`.
+    // Any song row opens it by setting `songAction.addToPlaylistTarget`.
 
-    beforeNavigate(() => addToPlaylistTarget.set(null))
+    beforeNavigate(() => (songAction.addToPlaylistTarget = null))
 
     async function addToPlaylist(playlistId: string) {
-        const song = $addToPlaylistTarget
+        const song = songAction.addToPlaylistTarget
         if (!song?.id || !playlistId) return
 
         try {
@@ -26,7 +26,7 @@
             if (!response.ok) throw new Error(`HTTP ${response.status}`)
 
             toast.success("Song added to playlist")
-            addToPlaylistTarget.set(null)
+            songAction.addToPlaylistTarget = null
         } catch (e) {
             toast.error("Failed to add song to playlist")
         }
@@ -36,13 +36,13 @@
 <Modal
     title="Add to playlist"
     bind:open={
-        () => $addToPlaylistTarget !== null,
-        (value) => { if (!value) addToPlaylistTarget.set(null) }
+        () => songAction.addToPlaylistTarget !== null,
+        (value) => { if (!value) songAction.addToPlaylistTarget = null }
     }
 >
     <p class="text-subheading mb-4">
         Choose a playlist to add
-        <span class="text-heading font-semibold break-words">{$addToPlaylistTarget?.title}</span>
+        <span class="text-heading font-semibold break-words">{songAction.addToPlaylistTarget?.title}</span>
     </p>
     <PlaylistSelect onPick={addToPlaylist}/>
 </Modal>

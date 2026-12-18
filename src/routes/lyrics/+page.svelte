@@ -1,6 +1,6 @@
 <script lang="ts">
     import { API_URL } from "$lib";
-    import { currentSong, currentTime } from "$lib/stores/player";
+    import { player } from "$lib/state/player.svelte";
 
     type UnsyncedLyrics = string[];
     type SyncedLyrics = { time: number; text: string }[];
@@ -19,11 +19,11 @@
 
     // last line that already started; -1 before the first line
     let currentLine = $derived(
-        syncedLyrics.findLastIndex((line) => line.time <= $currentTime),
+        syncedLyrics.findLastIndex((line) => line.time <= player.currentTime),
     );
 
     // a primitive, so re-setting the same song (e.g. repeat-one) does not refetch the lyrics
-    let songId = $derived($currentSong?.id);
+    let songId = $derived(player.currentSong?.id);
 
     function resetLyrics() {
         unsyncedLyrics = [];
@@ -104,7 +104,7 @@
                         "w-fit transition-all cursor-pointer",
                         currentLine === line ? "text-5xl text-(--colorful)" : "text-4xl text-legend hover:text-subheading",
                     ]}
-                    onclick={() => {currentTime.set(lyric.time); isScrollFree = false}}
+                    onclick={() => {player.currentTime = lyric.time; isScrollFree = false}}
                 >
                     {lyric.text}
                 </button>

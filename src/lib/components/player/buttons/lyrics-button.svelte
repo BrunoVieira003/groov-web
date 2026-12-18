@@ -1,10 +1,10 @@
 <script lang="ts">
     import { goto } from '$app/navigation';
     import lyricsIcon from '$lib/assets/icons/lyrics.svg?raw'
-    import { viewMode } from '$lib/stores/viewMode';
+    import { view } from '$lib/state/view.svelte';
 
     function gotoLyrics(){
-        viewMode.set('default')
+        view.mode = 'default'
         goto('/lyrics')
     }
 </script>

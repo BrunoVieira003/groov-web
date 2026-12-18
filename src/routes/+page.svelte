@@ -1,6 +1,6 @@
 <script lang="ts">
     import type { PageProps } from "./$types";
-    import type { Collection } from "$lib/stores/queue";
+    import type { Collection } from "$lib/state/queue.svelte";
     import PlayAll from "$lib/components/buttons/play-all.svelte";
     import SongList from "$lib/components/song-list.svelte";
     import PageHeader from "$lib/components/page-header.svelte";

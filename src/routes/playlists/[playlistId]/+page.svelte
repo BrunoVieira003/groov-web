@@ -3,17 +3,16 @@
     import SongList from "$lib/components/song-list.svelte";
     import toast from "svelte-hot-french-toast";
     import type { PageProps } from "./$types";
-    import { targetedSong } from "$lib/stores/songAction";
+    import { songAction } from "$lib/state/songAction.svelte";
     import { invalidateAll } from "$app/navigation";
     import { fallbackImage } from "$lib/plugins/fallbackImage";
     import EditIcon from "$lib/assets/icons/edit.svg?raw";
     import removeFromPlaylistIcon from "$lib/assets/icons/remove-from-playlist.svg?raw";
     import { editable } from "$lib/plugins/editable";
     import Modal from "$lib/components/modal.svelte";
-    import { applyAction, enhance } from "$app/forms";
     import { updatePlaylistCover } from "$lib/actions/playlist";
     import { API_URL } from "$lib";
-    import type { Collection } from "$lib/stores/queue";
+    import type { Collection } from "$lib/state/queue.svelte";
     import { formatCount } from "$lib/formatters/count";
 
     let { data }: PageProps = $props()
@@ -72,7 +71,7 @@
     function removeFromPlaylist(playlistId: string | undefined) {
         if (!playlistId) return;
 
-        fetch(`${API_URL}/playlists/${playlistId}/song/${$targetedSong?.relationId}`, {
+        fetch(`${API_URL}/playlists/${playlistId}/song/${songAction.song?.relationId}`, {
             method: "DELETE",
         })
             .then(() => {

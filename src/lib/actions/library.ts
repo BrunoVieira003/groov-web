@@ -1,7 +1,6 @@
 import { API_URL } from "$lib"
 
 export async function upload (formData: FormData){
-    console.log('upload', formData)
     const response = await fetch(`${API_URL}/songs/upload`, {
         method: 'post',
         body: formData

@@ -11,7 +11,7 @@
 </script>
 
 <div class="grid sm:gap-6 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
-    {#each artists as artist}
+    {#each artists as artist (artist.id)}
         <ArtistItem {artist}/>
     {:else}
         <p class="col-span-full text-heading text-lg">{emptyMessage}</p>

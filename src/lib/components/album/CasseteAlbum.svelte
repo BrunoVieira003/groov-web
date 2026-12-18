@@ -1,8 +1,8 @@
 <script lang="ts">
     import type { AlbumProps } from "./album-props";
     import Cassete from "../cassete.svelte";
-    import { songQueue } from "$lib/stores/queue";
-    import { paused } from "$lib/stores/player";
+    import { songQueue } from "$lib/state/queue.svelte";
+    import { player } from "$lib/state/player.svelte";
 
     let { album }: AlbumProps = $props();
 </script>
@@ -12,6 +12,6 @@
         title={album.title}
         sidetitle={album.artist?.name}
         color={album.colors.vibrant}
-        spinning={$songQueue.collection?.id === album.id && !$paused}
+        spinning={songQueue.collection?.id === album.id && !player.paused}
     />
 </a>

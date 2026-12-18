@@ -1,15 +1,10 @@
 <script lang="ts">
-    import { currentSong, getAudioAnalyzer, paused } from "$lib/stores/player";
-    import { audioVisualizer, type AudioVisualizerOptions } from "$lib/stores/settings";
-
-    interface PropsType{
-        audio: HTMLAudioElement
-    }
+    import { player } from "$lib/state/player.svelte";
+    import { settings, type AudioVisualizerOptions } from "$lib/state/settings.svelte";
 
     type DrawBar = (ctx: CanvasRenderingContext2D, x: number, width: number, value: number, height: number) => void
 
     let canvas = $state<HTMLCanvasElement>()
-    let { audio }: PropsType = $props()
 
     let analyser: AnalyserNode | null = null
     let dataArray: Uint8Array<ArrayBuffer> = new Uint8Array(0)
@@ -30,15 +25,15 @@
     }
 
     $effect(() => {
-        const mode = $audioVisualizer
+        const mode = settings.audioVisualizer
 
-        if ($paused || mode === 'disabled') {
+        if (player.paused || mode === 'disabled') {
             stop()
             if (mode === 'disabled') clear()
             return
         }
 
-        analyser = getAudioAnalyzer()
+        analyser = player.getAudioAnalyzer()
         if (!analyser) return
 
         analyser.fftSize = 1024
@@ -120,7 +115,7 @@
         if (totalBars === 0) return
 
         const barWidth = (cssWidth / totalBars) - gap
-        const drawBar = drawBarStrategies[$audioVisualizer]
+        const drawBar = drawBarStrategies[settings.audioVisualizer]
 
         // a fresh path every frame, otherwise every bar ever drawn is kept and re-filled
         ctx.beginPath()
@@ -132,7 +127,7 @@
             x += barWidth + gap
         }
 
-        ctx.fillStyle = $currentSong?.colors.vibrant ?? '#383838'
+        ctx.fillStyle = player.currentSong?.colors.vibrant ?? '#383838'
         ctx.fill()
     }
 

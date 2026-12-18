@@ -1,6 +1,6 @@
 <script lang="ts">
     import type { AlbumSummary } from "$lib/types/album";
-    import { albumLayout, type AlbumLayout } from "$lib/stores/settings";
+    import { settings, type AlbumLayout } from "$lib/state/settings.svelte";
     import DefaultAlbum from "./DefaultAlbum.svelte";
     import CasseteAlbum from "./CasseteAlbum.svelte";
 
@@ -22,11 +22,11 @@
         },
     }
 
-    let layout = $derived(layouts[$albumLayout])
+    let layout = $derived(layouts[settings.albumLayout])
 </script>
 
 <div class={["grid", layout.grid]}>
-    {#each albums as album}
+    {#each albums as album (album.id)}
         <layout.component {album}/>
     {:else}
         <p class="col-span-full text-heading text-lg">{emptyMessage}</p>

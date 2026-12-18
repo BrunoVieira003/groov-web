@@ -12,7 +12,7 @@
 
 <div class="flex flex-col w-full justify-stretch gap-4">
     <div class="flex w-full justify-stretch items-stretch h-min">
-        {#each tabs as tab}
+        {#each tabs as tab (tab)}
             <button 
             class="text-lg text-subheading text-center p-2 border-b-2 border-border cursor-pointer transition-colors hover:text-heading data-[active=true]:border-legend data-[active=true]:text-heading"
             data-active={tab === currentTab}

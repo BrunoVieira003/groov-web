@@ -1,8 +1,8 @@
 <script lang="ts">
-    import { songQueue } from "$lib/stores/queue";
+    import { songQueue } from "$lib/state/queue.svelte";
     import previousIcon from "$lib/assets/icons/previous.svg?raw";
 
-    let enabled = $derived(!($songQueue.loopMode === "repeat-off" && $songQueue.currentIndex === 0))
+    let enabled = $derived(!(songQueue.loopMode === "repeat-off" && songQueue.currentIndex === 0))
 </script>
 
 <button onclick={songQueue.previousTrack} class="btn-icon disabled:opacity-20 disabled:cursor-default" title="Previous" disabled={!enabled}>

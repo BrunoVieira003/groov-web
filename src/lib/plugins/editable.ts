@@ -10,10 +10,6 @@ export function editable(value: string | undefined, onFinish: (value: string) =>
             }
         }
 
-        element.oninput = () => {
-            value = element.textContent
-        }
-
         element.onblur = () => {
             onFinish(element.textContent)
         }

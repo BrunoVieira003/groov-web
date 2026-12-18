@@ -10,25 +10,19 @@
     import Marquee from "../marquee.svelte";
     import Volume from "./buttons/volume.svelte";
     import { fly } from "svelte/transition";
-    import {
-        currentSong,
-        currentTime,
-        duration,
-        paused,
-        togglePlay,
-    } from "$lib/stores/player";
+    import { player } from "$lib/state/player.svelte";
     import LyricsButton from "./buttons/lyrics-button.svelte";
     import { fallbackImage } from "$lib/plugins/fallbackImage";
     import { API_URL } from "$lib";
 
-    let coverArtURL = $derived(`${API_URL}/songs/${$currentSong?.id}/cover`);
+    let coverArtURL = $derived(`${API_URL}/songs/${player.currentSong?.id}/cover`);
 </script>
 
 <div class="sm:hidden h-px">
     <ProgressBar
         min={0}
-        max={$duration}
-        bind:value={$currentTime}
+        max={player.duration}
+        bind:value={player.currentTime}
         interactive
     />
 </div>
@@ -50,10 +44,10 @@
             <Marquee
                 ><a
                     class="text-(--colorful) font-bold text-base w-fit hover:underline"
-                    href="/playing">{$currentSong?.title}</a
+                    href="/playing">{player.currentSong?.title}</a
                 ></Marquee
             >
-            <ArtistsLabel artists={$currentSong?.authors || []} size="small" />
+            <ArtistsLabel artists={player.currentSong?.authors || []} size="small" />
         </div>
     </div>
 
@@ -62,24 +56,24 @@
     >
         <div class="flex items-center justify-between w-full lg:gap-2">
             <p class="not-sm:hidden w-fit text-nowrap text-xs text-subheading">
-                {formatSongTime($currentTime, !!$currentSong)}
+                {formatSongTime(player.currentTime, !!player.currentSong)}
             </p>
             <div class="flex items-center gap-2">
                 <PreviousButton />
 
-                <PlayButton paused={$paused} onclick={togglePlay} />
+                <PlayButton paused={player.paused} onclick={player.togglePlay} />
 
                 <NextButton />
             </div>
             <p class="not-sm:hidden w-fit text-nowrap text-xs text-subheading">
-                {formatSongTime($duration, !!$currentSong)}
+                {formatSongTime(player.duration, !!player.currentSong)}
             </p>
         </div>
         <div class="not-sm:hidden w-full">
             <ProgressBar
                 min={0}
-                max={$duration}
-                bind:value={$currentTime}
+                max={player.duration}
+                bind:value={player.currentTime}
                 interactive
             />
         </div>

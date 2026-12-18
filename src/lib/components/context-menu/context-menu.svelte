@@ -1,14 +1,18 @@
 <script lang="ts">
-    import currentContextMenu from "$lib/stores/currentContextMenu";
+    import { registerOpenMenu } from "$lib/state/openContextMenu";
     import { onClickOutside } from "runed";
     import { tick } from "svelte";
     import { fade } from "svelte/transition";
 
-    export type ContextAction = { label: string; cmd: Function; icon?: string };
+    export type ContextAction = {
+        label: string;
+        cmd: (event: MouseEvent) => void;
+        icon?: string;
+    };
 
     interface PropsType {
         actions: ContextAction[];
-        afterExecute?: Function;
+        afterExecute?: () => void;
     }
 
     let { actions, afterExecute = () => {} }: PropsType = $props();
@@ -23,16 +27,13 @@
 
     export async function show(event: MouseEvent) {
         event.preventDefault();
-        if ($currentContextMenu && $currentContextMenu.hide !== hide) {
-            $currentContextMenu.hide();
-        }
+        registerOpenMenu(hide);
 
         const x = event.clientX;
         const y = event.clientY;
 
         pos = { x, y };
         open = true;
-        $currentContextMenu = { hide };
 
         await tick();
         if (!container) return;
@@ -68,10 +69,10 @@
         bind:this={container}
         transition:fade={{ duration: 50 }}
     >
-        {#each actions as action}
+        {#each actions as action (action.label)}
             <button
-                onclick={() => {
-                    action.cmd();
+                onclick={(event) => {
+                    action.cmd(event);
                     afterExecute();
                 }}
                 class={["menu-item", action.icon && "justify-start gap-3"]}

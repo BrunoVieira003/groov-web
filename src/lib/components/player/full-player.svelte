@@ -10,22 +10,15 @@
     import Marquee from "../marquee.svelte";
     import Volume from "./buttons/volume.svelte";
     import { fly } from "svelte/transition";
-    import {
-        audioElement,
-        currentSong,
-        currentTime,
-        duration,
-        paused,
-        togglePlay,
-    } from "$lib/stores/player";
-    import { albumLayout } from "$lib/stores/settings";
+    import { player } from "$lib/state/player.svelte";
+    import { settings } from "$lib/state/settings.svelte";
     import Cassete from "../cassete.svelte";
     import LyricsButton from "./buttons/lyrics-button.svelte";
     import BarVisualizer from "../visualizers/bar-visualizer.svelte";
     import { fallbackImage } from "$lib/plugins/fallbackImage";
     import { API_URL } from "$lib";
 
-    let coverArtURL = $derived(`${API_URL}/songs/${$currentSong?.id}/cover`);
+    let coverArtURL = $derived(`${API_URL}/songs/${player.currentSong?.id}/cover`);
 </script>
 
 <div
@@ -33,7 +26,7 @@
     transition:fly={{ duration: 100 }}
 >
     <div class="absolute bottom-0 w-full h-1/2">
-        <BarVisualizer audio={$audioElement} />
+        <BarVisualizer />
     </div>
     <div
         class="w-full h-full full-view"
@@ -42,9 +35,9 @@
 
     <div
         class="w-11/12 sm:w-5/6 lg:w-3/5 flex flex-col data-[layout=cassete]:flex-col md:flex-row items-center data-[layout=cassete]:gap-6 gap-10 xl:gap-16 z-1"
-        data-layout={$albumLayout}
+        data-layout={settings.albumLayout}
     >
-        {#if $albumLayout === "default"}
+        {#if settings.albumLayout === "default"}
             <img
                 src={coverArtURL}
                 alt="cover_art"
@@ -53,41 +46,41 @@
             />
         {/if}
 
-        {#if $albumLayout === "cassete"}
+        {#if settings.albumLayout === "cassete"}
             <div class="w-2/4">
                 <Cassete
-                    title={$currentSong?.title}
-                    sidetitle={$currentSong?.authors
+                    title={player.currentSong?.title}
+                    sidetitle={player.currentSong?.authors
                         .map((a) => a.name)
                         .join(" • ")}
-                    tagText={String($currentSong?.year || "")}
-                    subtitle={$currentSong?.album?.title || ""}
-                    color={$currentSong?.colors.vibrant}
-                    spinning={!$paused}
+                    tagText={String(player.currentSong?.year || "")}
+                    subtitle={player.currentSong?.album?.title || ""}
+                    color={player.currentSong?.colors.vibrant}
+                    spinning={!player.paused}
                 />
             </div>
         {/if}
 
         <div
             class="flex flex-col w-full gap-10 overflow-x-hidden"
-            data-layout={$albumLayout}
+            data-layout={settings.albumLayout}
         >
             <div>
-                {#if $albumLayout === "default"}
+                {#if settings.albumLayout === "default"}
                     <Marquee>
                         <p
                             class="text-(--colorful-light) font-bold text-5xl text-shadow-lg"
                         >
-                            {$currentSong?.title}
+                            {player.currentSong?.title}
                         </p>
                     </Marquee>
                 {/if}
                 <div
                     class="data-[layout=cassete]:mx-auto w-fit"
-                    data-layout={$albumLayout}
+                    data-layout={settings.albumLayout}
                 >
                     <ArtistsLabel
-                        artists={$currentSong?.authors || []}
+                        artists={player.currentSong?.authors || []}
                         size="big"
                         color="default"
                     />
@@ -99,24 +92,24 @@
             >
                 <div class="flex w-full items-center justify-between gap-2">
                     <p class="w-fit text-nowrap text-xs text-subheading">
-                        {formatSongTime($currentTime, !!$currentSong)}
+                        {formatSongTime(player.currentTime, !!player.currentSong)}
                     </p>
                     <div class="flex items-center gap-2">
                         <PreviousButton />
 
-                        <PlayButton paused={$paused} onclick={togglePlay} />
+                        <PlayButton paused={player.paused} onclick={player.togglePlay} />
 
                         <NextButton />
                     </div>
                     <p class="w-fit text-nowrap text-xs text-subheading">
-                        {formatSongTime($duration, !!$currentSong)}
+                        {formatSongTime(player.duration, !!player.currentSong)}
                     </p>
                 </div>
 
                 <ProgressBar
                     min={0}
-                    max={$duration}
-                    bind:value={$currentTime}
+                    max={player.duration}
+                    bind:value={player.currentTime}
                     interactive
                 />
             </div>

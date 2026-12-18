@@ -17,7 +17,6 @@
     })
 
     let fileInput: HTMLInputElement
-    let button: HTMLButtonElement
 </script>
 
 <div class={rest.class}>
@@ -31,7 +30,6 @@
     >
 
     <button
-    bind:this={button}
     onclick={() => fileInput?.click()}
     type="button"
     class={[

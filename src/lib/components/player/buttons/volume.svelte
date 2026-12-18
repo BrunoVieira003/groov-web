@@ -1,18 +1,18 @@
 <script lang="ts">
     import volumeIcon from "$lib/assets/icons/volume.svg?raw";
     import muteIcon from "$lib/assets/icons/mute.svg?raw";
-    import { volume } from "$lib/stores/player";
+    import { player } from "$lib/state/player.svelte";
 
-    let previousVolume = $state($volume);
-    let muted = $derived($volume === 0);
-    let progress = $derived($volume * 100);
+    let previousVolume = $state(player.volume);
+    let muted = $derived(player.volume === 0);
+    let progress = $derived(player.volume * 100);
 
     function toggleMute() {
         if (!muted) {
-            previousVolume = $volume;
-            volume.set(0);
+            previousVolume = player.volume;
+            player.volume = 0;
         } else {
-            volume.set(previousVolume !== 0 ? previousVolume : 1);
+            player.volume = previousVolume !== 0 ? previousVolume : 1;
         }
     }
 </script>
@@ -30,9 +30,9 @@
 
     <input
         type="range"
-        bind:value={$volume}
+        bind:value={player.volume}
         class="volume-control"
-        onchange={() => (previousVolume = $volume)}
+        onchange={() => (previousVolume = player.volume)}
         min="0"
         max="1"
         step="0.01"

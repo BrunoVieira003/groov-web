@@ -1,6 +1,6 @@
 <script lang="ts">
     import { goto } from "$app/navigation";
-    import { viewMode } from "$lib/stores/viewMode";
+    import { view } from "$lib/state/view.svelte";
     import Marquee from "./marquee.svelte";
 
     type Size = 'small' | 'default' | 'big'
@@ -26,15 +26,15 @@
         contrast: 'text-(--colorful-muted)',
     }
 
-    async function onClickArtist(artistId: string){
-        viewMode.set('default')
+    function onClickArtist(artistId: string){
+        view.mode = 'default'
         goto(`/artists/${artistId}`)
     }
 </script>
 
 <Marquee>
     <div class="flex gap-1">
-        {#each artists as artist}
+        {#each artists as artist (artist.id)}
         <button
         onclick={() => onClickArtist(artist.id)}
         class={["cursor-pointer hover:underline not-last:after:content-[',']", sizes[size], colors[color]]}

@@ -1,7 +1,7 @@
 <script lang="ts">
     import Cassete from "$lib/components/cassete.svelte";
     import Marquee from "$lib/components/marquee.svelte";
-    import { albumLayout, audioVisualizer, menuOption } from "$lib/stores/settings";
+    import { settings } from "$lib/state/settings.svelte";
     import emptyImage from "$lib/assets/images/empty.png";
     import TabSelect from "$lib/components/tab-select.svelte";
     import SettingsGroup from "$lib/components/settings/settings-group.svelte";
@@ -29,10 +29,10 @@
             {label: 'Default', value: 'default'},
             {label: 'Cassete', value: 'cassete'},
         ]}
-        bind:value={$albumLayout}
+        bind:value={settings.albumLayout}
         />
         <div class="min-h-81">
-            {#if $albumLayout === "default"}
+            {#if settings.albumLayout === "default"}
                 <div class="space-y-4 p-4 rounded-md w-full sm:w-1/2 xl:w-1/4 mx-auto">
                     <img
                         src={emptyImage}
@@ -70,10 +70,10 @@
             {label: 'Middle', value: 'middle'},
             {label: 'Top', value: 'top'},
         ]}
-        bind:value={$audioVisualizer}
+        bind:value={settings.audioVisualizer}
         />
         <div class="text-heading max-w-60 mx-auto">
-            {@html visualizerIcons[$audioVisualizer]}
+            {@html visualizerIcons[settings.audioVisualizer]}
         </div>
     </SettingsGroup>
 
@@ -84,7 +84,7 @@
             {label: 'Header', value: 'header'},
             {label: 'Sidemenu', value: 'sidemenu'},
         ]}
-        bind:value={$menuOption}
+        bind:value={settings.menuOption}
         />
     </SettingsGroup>
 </div>

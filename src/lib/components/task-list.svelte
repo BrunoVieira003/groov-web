@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { runningTasks } from "$lib/stores/runningTasks";
+    import { tasks } from "$lib/state/tasks.svelte";
     import { fade, slide } from "svelte/transition";
     import ProgressBar from "./progress-bar.svelte";
     import checkIcon from "$lib/assets/icons/check.svg?raw"
@@ -7,7 +7,7 @@
 </script>
 
 <div class="flex flex-col fixed z-40 top-20 right-4 sm:right-10 w-[calc(100%-2rem)] sm:w-100 h-fit gap-4">
-    {#each $runningTasks as task (task.id)}
+    {#each tasks.running as task (task.id)}
         <div class="flex flex-col gap-3 bg-surface h-fit w-full p-4 rounded-lg border border-border shadow-elevated" transition:slide={{axis: 'y'}}>
             <div class="flex justify-between items-center">
                 <p class="text-heading">{task.label}</p>
@@ -22,7 +22,7 @@
                 {/if}
             </div>
             {#if task.status === 'running'}
-                <ProgressBar min={0} max={100} bind:value={task.progress}/>
+                <ProgressBar min={0} max={100} value={task.progress}/>
             {/if}
         </div>
     {/each}

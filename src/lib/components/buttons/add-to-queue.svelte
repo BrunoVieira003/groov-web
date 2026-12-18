@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { songQueue } from "$lib/stores/queue";
+    import { songQueue } from "$lib/state/queue.svelte";
     import addToQueueIcon from '$lib/assets/icons/add-queue.svg?raw'
     import type Song from "$lib/types/song";
 
