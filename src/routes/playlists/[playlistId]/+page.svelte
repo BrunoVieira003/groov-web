@@ -38,6 +38,7 @@
             body: JSON.stringify({
                 title
             }),
+            credentials: "include",
         })
             .then(() => {
                 toast.success("Title updated");
@@ -73,6 +74,7 @@
 
         fetch(`${API_URL}/playlists/${playlistId}/song/${songAction.song?.relationId}`, {
             method: "DELETE",
+            credentials: "include",
         })
             .then(() => {
                 toast.success("Song removed from playlist");

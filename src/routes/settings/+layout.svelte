@@ -8,11 +8,13 @@
 
     let { children }: { children: Snippet } = $props()
 
-    const tabs = [
+    let tabs = $derived([
         { href: "/settings/appearance", label: "Appearance", icon: appearanceIcon },
-        { href: "/settings/library", label: "Library", icon: libraryIcon },
+        ...(page.data.admin
+            ? [{ href: "/settings/library", label: "Library", icon: libraryIcon }]
+            : []),
         { href: "/settings/account", label: "Account", icon: accountIcon },
-    ]
+    ])
 </script>
 
 <PageHeader title="Settings"/>

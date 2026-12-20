@@ -17,7 +17,7 @@
 
     function deletePlaylist(e: any, playlistId: string){
         e.stopPropagation()
-        fetch(`${API_URL}/playlists/${playlistId}`, {method: 'delete'})
+        fetch(`${API_URL}/playlists/${playlistId}`, {method: 'delete', credentials: 'include'})
         .then(() => toast.success('Playlist removed'))
         .catch(() => toast.error('Failed to remove playlist'))
         .finally(() => invalidateAll())

@@ -22,6 +22,7 @@
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({ songIds: [song.id] }),
+                credentials: "include",
             })
             if (!response.ok) throw new Error(`HTTP ${response.status}`)
 

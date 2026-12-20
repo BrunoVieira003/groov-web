@@ -8,12 +8,16 @@ export interface NavItem {
     href: string
     label: string
     icon: string
+    requiresAuth?: boolean
 }
 
 export const navItems: NavItem[] = [
     { href: "/", label: "Songs", icon: songIcon },
     { href: "/artists", label: "Artists", icon: artistIcon },
     { href: "/albums", label: "Albums", icon: albumIcon },
-    { href: "/playlists", label: "Playlists", icon: playlistIcon },
+    { href: "/playlists", label: "Playlists", icon: playlistIcon, requiresAuth: true },
     { href: "/settings/appearance", label: "Settings", icon: settingsIcon },
 ]
+
+export const visibleNavItems = (signedIn: boolean) =>
+    navItems.filter((item) => !item.requiresAuth || signedIn)

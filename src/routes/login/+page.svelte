@@ -2,7 +2,7 @@
     import { goto } from "$app/navigation";
     import { page } from "$app/state";
     import PageHeader from "$lib/components/page-header.svelte";
-    import { authClient, PUBLIC_ROUTES } from "$lib/plugins/authClient";
+    import { authClient, AUTH_ROUTES } from "$lib/plugins/authClient";
 
     let email = $state("")
     let password = $state("")
@@ -15,7 +15,7 @@
         if (!target || !target.startsWith("/") || target.startsWith("//")) return "/"
 
         const pathname = target.split("?")[0] ?? "/"
-        return PUBLIC_ROUTES.includes(pathname) ? "/" : target
+        return AUTH_ROUTES.includes(pathname) ? "/" : target
     }
 
     async function login(event: SubmitEvent) {

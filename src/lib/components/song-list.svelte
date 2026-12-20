@@ -12,6 +12,7 @@
     import { songAction } from "$lib/state/songAction.svelte";
     import { API_URL } from "$lib";
     import { goto } from "$app/navigation";
+    import { page } from "$app/state";
     import nextIcon from "$lib/assets/icons/next.svg?raw";
     import addToQueueIcon from "$lib/assets/icons/add-queue.svg?raw";
     import addToPlaylistIcon from "$lib/assets/icons/add-to-playlist.svg?raw";
@@ -58,12 +59,14 @@
                 toast.success("Song added to queue");
             },
         },
-        {
-            label: "Add to playlist...",
-            icon: addToPlaylistIcon,
-            cmd: () => (songAction.addToPlaylistTarget = songAction.song ?? null),
-        },
-    
+        ...(page.data.session
+            ? [{
+                label: "Add to playlist...",
+                icon: addToPlaylistIcon,
+                cmd: () => (songAction.addToPlaylistTarget = songAction.song ?? null),
+            }]
+            : []),
+
         ...(songAction.song?.album?.id &&
         !(collection?.type === "album" && collection.id === songAction.song.album.id)
             ? [{
@@ -129,6 +132,7 @@
         fetch(`${API_URL}/playlists/${collection?.id}/reorder`, {
             method: "PATCH",
             body: JSON.stringify({ relationIds }),
+            credentials: "include",
         })
             .then(() => {
                 toast.success("Order saved");

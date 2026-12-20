@@ -10,10 +10,9 @@ declare global {
 		// interface Error {}
 		// interface Locals {}
 		interface PageData {
-			/** Loaded by the root layout, so it is available on every page */
 			playlists?: PlaylistSummary[];
-			/** Null only on the public routes, since every other one redirects to /login */
 			session?: AuthSession | null;
+			admin?: boolean;
 		}
 		// interface PageState {}
 		// interface Platform {}

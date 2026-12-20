@@ -8,7 +8,7 @@ import type { PageLoad } from "./$types";
 export const load: PageLoad = async ({ fetch, url }) => {
     const query = url.searchParams.get('q')
     try {
-        const response = await fetch(`${API_URL}/search?q=${query}`,)
+        const response = await fetch(`${API_URL}/search?q=${query}`, { credentials: 'include' })
         const data = await response.json() as { songs: Song[], artists: Artist[], albums: AlbumSummary[], playlists: PlaylistSummary[] }
         return { songs: data.songs, artists: data.artists, albums: data.albums, playlists: data.playlists }
     } catch (e) {

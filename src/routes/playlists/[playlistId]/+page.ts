@@ -4,7 +4,7 @@ import type { PageLoad } from "./$types";
 
 export const load: PageLoad = async ({ params }) => {
     try {
-        const response = await fetch(`${API_URL}/playlists/${params.playlistId}`)
+        const response = await fetch(`${API_URL}/playlists/${params.playlistId}`, { credentials: 'include' })
         const data = await response.json() as Playlist
         return { playlist: data }
     } catch (e) {
