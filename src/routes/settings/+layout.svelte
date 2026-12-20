@@ -4,12 +4,14 @@
     import PageHeader from "$lib/components/page-header.svelte";
     import libraryIcon from "$lib/assets/icons/library.svg?raw"
     import appearanceIcon from "$lib/assets/icons/appearance.svg?raw"
+    import accountIcon from "$lib/assets/icons/artist.svg?raw"
 
     let { children }: { children: Snippet } = $props()
 
     const tabs = [
         { href: "/settings/appearance", label: "Appearance", icon: appearanceIcon },
         { href: "/settings/library", label: "Library", icon: libraryIcon },
+        { href: "/settings/account", label: "Account", icon: accountIcon },
     ]
 </script>
 

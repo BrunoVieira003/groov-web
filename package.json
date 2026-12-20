@@ -25,6 +25,7 @@
 	},
 	"type": "module",
 	"dependencies": {
+		"better-auth": "^1.7.31",
 		"runed": "^0.37.1",
 		"svelte-hot-french-toast": "^4.0.0"
 	}
