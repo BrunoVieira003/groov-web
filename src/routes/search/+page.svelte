@@ -8,9 +8,10 @@
     import SongList from "$lib/components/song-list.svelte";
     import ArtistGrid from "$lib/components/artist/artist-grid.svelte";
     import AlbumGrid from "$lib/components/album/album-grid.svelte";
-    import PlaylistList from "$lib/components/playlist-list.svelte";
     import PlaylistItem from "$lib/components/playlist/playlist-item.svelte";
     import { formatCount } from "$lib/formatters/count";
+    import PlaylistGrid from "$lib/components/playlist/playlist-grid.svelte";
+    import PlaylistGridItem from "$lib/components/playlist/playlist-grid-item.svelte";
 
     let { data }: PageProps = $props();
     let filters = $state({
@@ -66,11 +67,11 @@
     {#if filters.playlists}
         <section transition:slide={{ duration: 200 }}>
             {@render sectionHeader("Playlists", data.playlists?.length)}
-            <PlaylistList>
+            <PlaylistGrid>
                 {#each data.playlists || [] as playlist (playlist.id)}
-                    <PlaylistItem {playlist} deletable={false} onclick={() => goto(`/playlists/${playlist.id}`)}/>
+                    <PlaylistGridItem {playlist}/>
                 {/each}
-            </PlaylistList>
+            </PlaylistGrid>
         </section>
     {/if}
 </div>
