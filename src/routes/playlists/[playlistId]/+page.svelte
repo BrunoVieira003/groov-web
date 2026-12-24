@@ -147,7 +147,7 @@
         {@attach fallbackImage}
         >
 
-        {#if editPictureButton}
+        {#if isOwner && editPictureButton}
             <button
             class="absolute bottom-0 right-0 text-heading bg-background p-2 size-10 rounded-tl-lg rounded-br-xl cursor-pointer"
             onclick={() => pictureModal?.show()}
@@ -177,7 +177,7 @@
                 >
                 {""}
                 </h1>
-                {#if editTitleButton}
+                {#if isOwner && editTitleButton}
                     <button type="button" onclick={() => editing = true } class="size-6 text-legend hover:text-heading cursor-pointer">{@html EditIcon}</button>
                 {/if}
             </div>

@@ -3,6 +3,7 @@ import { API_URL } from "$lib"
 import { authClient, isAdmin, isAdminRoute, isAuthRoute, isMemberRoute } from "$lib/plugins/authClient"
 import type { PlaylistSummary } from "$lib/types/playlist"
 import type { LayoutLoad } from "./$types"
+import { applyParamToQuery } from "$lib/filters/listFilter"
 
 export const ssr = false;
 
@@ -29,7 +30,7 @@ export const load: LayoutLoad = async ({ url, fetch }) => {
     }
 
     try {
-        const response = await fetch(`${API_URL}/playlists`, { credentials: 'include' })
+        const response = await fetch(`${API_URL}/playlists?userOnly=true`, { credentials: 'include' })
         const data = await response.json() as { playlists: PlaylistSummary[] }
 
         return { session, admin, playlists: data.playlists }
