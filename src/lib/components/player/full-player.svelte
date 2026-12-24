@@ -30,7 +30,7 @@
     </div>
     <div
         class="w-full h-full full-view"
-        style="background-image: url({coverArtURL});"
+        style="background-image: url({coverArtURL}); opacity: 0.4;"
     ></div>
 
     <div
