@@ -21,12 +21,8 @@
     } from "$lib/state/settings.svelte";
     import Sidemenu from "$lib/components/sidemenu.svelte";
     import AddToPlaylistModal from "$lib/components/add-to-playlist-modal.svelte";
-    import { page } from "$app/state";
-    import { isAuthRoute } from "$lib/plugins/authClient";
 
-    let { children }: { children: Snippet } = $props();
-
-    let bareLayout = $derived(isAuthRoute(page.url.pathname));
+    let { children }: { children: Snippet } = $props()
 
     let source = $state<HTMLSourceElement>();
 
@@ -141,26 +137,25 @@
     style:--colorful-light={player.currentSong?.colors.lightVibrant}
     style:--colorful-muted={player.currentSong?.colors.muted}
 >
-    {#if !bareLayout && view.mode === "default" && settings.menuOption === "sidemenu"}
+    {#if view.mode === "default" && settings.menuOption === "sidemenu"}
         <Sidemenu />
     {/if}
     <div class="flex flex-1 flex-col mx-auto h-dvh bg-transparent overflow-hidden">
-        {#if !bareLayout && view.mode === "default" && settings.menuOption === "header"}
+        {#if view.mode === "default" && settings.menuOption === "header"}
             <Header />
         {/if}
         <div class="soft-accent-gradient gutter relative overflow-y-auto w-full flex-1 mb-2 pt-4">
             {@render children()}
         </div>
-        {#if !bareLayout}
-            {#if player.currentSong}
-                {#if view.mode === "full"}
-                    <FullPlayer />
-                {:else}
-                    <Player />
-                {/if}
+
+        {#if player.currentSong}
+            {#if view.mode === "full"}
+                <FullPlayer />
             {:else}
-                {@render emptyPlayer()}
+                <Player />
             {/if}
+        {:else}
+            {@render emptyPlayer()}
         {/if}
     </div>
 </div>
