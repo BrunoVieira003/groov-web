@@ -1,6 +1,9 @@
 <script lang="ts">
+    import { invalidate, invalidateAll, refreshAll } from "$app/navigation";
     import { API_URL } from "$lib";
     import { player } from "$lib/state/player.svelte";
+    import toast from "svelte-hot-french-toast";
+    import lyricsIcon from "$lib/assets/icons/lyrics.svg?raw"
 
     type UnsyncedLyrics = string[];
     type SyncedLyrics = { time: number; text: string }[];
@@ -41,6 +44,22 @@
         }
     });
 
+    async function loadLyrics(id: string, signal?: AbortSignal): Promise<boolean> {
+        const response = await fetch(`${API_URL}/songs/${id}/lyrics`, { signal });
+        if (!response.ok) return false;
+
+        const data: LyricResponse = await response.json();
+        // the song may have changed while the request was in flight
+        if (signal?.aborted || songId !== id) return false;
+
+        synced = data.synced;
+        if (data.synced) syncedLyrics = data.lyrics;
+        else unsyncedLyrics = data.lyrics;
+
+        hasLyrics = true;
+        return true;
+    }
+
     $effect(() => {
         const id = songId;
         resetLyrics();
@@ -50,40 +69,46 @@
             return;
         }
 
-        // aborted when the song changes (or the page unmounts), so a slow
-        // response from the previous song can never overwrite the current one
         const controller = new AbortController();
         loading = true;
 
-        (async () => {
-            try {
-                const response = await fetch(`${API_URL}/songs/${id}/lyrics`, {
-                    signal: controller.signal,
-                });
-                if (!response.ok) return;
-
-                const data: LyricResponse =
-                    (await response.json()) satisfies LyricResponse;
-                if (controller.signal.aborted) return;
-
-                synced = data.synced;
-                if (data.synced) {
-                    syncedLyrics = data.lyrics;
-                } else {
-                    unsyncedLyrics = data.lyrics;
-                }
-
-                hasLyrics = true;
-            } catch (e) {
-                if (controller.signal.aborted) return;
-                resetLyrics();
-            } finally {
+        loadLyrics(id, controller.signal)
+            .catch(() => {}) // aborted or offline: keeps "No lyrics"
+            .finally(() => {
                 if (!controller.signal.aborted) loading = false;
-            }
-        })();
+            });
 
         return () => controller.abort();
     });
+
+    const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+    async function searchLyricForSong() {
+        const id = songId;
+        if (!id) return;
+
+        try {
+            const response = await fetch(`${API_URL}/tasks/lyrics/search`, {
+                method: "POST",
+                credentials: "include",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ songId: id }),
+            });
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+            for (let attempt = 0; attempt < 10; attempt++) {
+                await wait(1500);
+                if (songId !== id) return; // moved on to another song
+                if (await loadLyrics(id)) {
+                    toast.success("Lyrics found");
+                    return;
+                }
+            }
+            toast.error("No lyrics found for this song");
+        } catch {
+            toast.error("Failed to search for lyrics");
+        }
+    }
 </script>
 
 {#if loading}
@@ -116,7 +141,13 @@
         {/each}
     {/if}
 {:else}
-    <div class="flex items-center justify-center size-full">
+    <div class="flex flex-col gap-4 items-center justify-center size-full">
         <h2 class="text-5xl text-heading">No lyrics for this song</h2>
+        {#if player.currentSong}
+            <button class="btn btn-ghost" onclick={searchLyricForSong}>
+                <span class="size-5 shrink-0 text-subheading h-fit">{@html lyricsIcon}</span>
+                Search for lyrics
+            </button>
+        {/if}
     </div>
 {/if}
