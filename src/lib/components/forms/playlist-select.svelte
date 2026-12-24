@@ -1,6 +1,6 @@
 <script lang="ts">
     import { page } from "$app/state";
-    import PlaylistItem from "../playlist-item.svelte";
+    import PlaylistItem from "../playlist/playlist-item.svelte";
 
     interface Props{
         onPick: (playlistId: string) => void

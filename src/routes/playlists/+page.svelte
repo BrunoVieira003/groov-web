@@ -2,14 +2,15 @@
     import type { PageProps } from "./$types";
     import toast from "svelte-hot-french-toast";
     import { goto, invalidateAll } from "$app/navigation";
-    import PlaylistList from "$lib/components/playlist-list.svelte";
-    import PlaylistItem from "$lib/components/playlist-item.svelte";
+    import PlaylistItem from "$lib/components/playlist/playlist-item.svelte";
     import { createPlaylist } from "$lib/actions/playlist";
     import PageHeader from "$lib/components/page-header.svelte";
     import SearchFilter from "$lib/components/search-filter.svelte";
     import { formatCount } from "$lib/formatters/count";
     import addIcon from "$lib/assets/icons/add.svg?raw";
     import { page } from "$app/state";
+    import PlaylistGrid from "$lib/components/playlist/playlist-grid.svelte";
+    import PlaylistGridItem from "$lib/components/playlist/playlist-grid-item.svelte";
 
     let { data }: PageProps = $props()
 
@@ -46,8 +47,8 @@
         </button>
     </form>
 {/if}
-<PlaylistList>
+<PlaylistGrid>
     {#each data.playlists as playlist (playlist.id)}
-        <PlaylistItem {playlist} onclick={() => goto(`/playlists/${playlist.id}`)}/>
+        <PlaylistGridItem {playlist}/>
     {/each}
-</PlaylistList>
+</PlaylistGrid>

@@ -11,4 +11,4 @@ export interface Playlist{
     songs: Song[]
 }
 
-export interface PlaylistSummary extends Pick<Playlist, 'id' | 'title'>{}
+export interface PlaylistSummary extends Pick<Playlist, 'id' | 'title' | 'owner'>{}

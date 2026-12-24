@@ -9,7 +9,7 @@
     import ArtistGrid from "$lib/components/artist/artist-grid.svelte";
     import AlbumGrid from "$lib/components/album/album-grid.svelte";
     import PlaylistList from "$lib/components/playlist-list.svelte";
-    import PlaylistItem from "$lib/components/playlist-item.svelte";
+    import PlaylistItem from "$lib/components/playlist/playlist-item.svelte";
     import { formatCount } from "$lib/formatters/count";
 
     let { data }: PageProps = $props();

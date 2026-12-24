@@ -15,6 +15,9 @@
     import type { Collection } from "$lib/state/queue.svelte";
     import { formatCount } from "$lib/formatters/count";
     import { page } from "$app/state";
+    import trashIcon from "$lib/assets/icons/trash.svg?raw"
+    import visibleIcon from "$lib/assets/icons/visible.svg?raw"
+    import notVisibleIcon from "$lib/assets/icons/not-visible.svg?raw"
 
     let { data }: PageProps = $props()
 
@@ -29,6 +32,8 @@
     let pictureSrc = $derived(`${API_URL}/playlists/${data.playlist?.id}/cover?v=${coverVersion}`)
 
     let isOwner = $derived(page.data.session?.user.id === data.playlist?.owner?.id)
+    let isPublic = $derived(data.playlist?.public)
+
     let extraActions = $derived.by(() => {
         if(isOwner){
             return [
@@ -162,7 +167,7 @@
             onmouseleave={() => editTitleButton = false}
             >
                 <h1
-                class="text-5xl mb-2 text-heading"
+                class="text-5xl text-heading"
                 class:editable={editing}
                 {@attach editable(
                     data.playlist?.title,
@@ -176,18 +181,26 @@
                     <button type="button" onclick={() => editing = true } class="size-6 text-legend hover:text-heading cursor-pointer">{@html EditIcon}</button>
                 {/if}
             </div>
+            <p class="text-sm text-legend mt-2 mb-4">by {data.playlist?.owner?.name}</p>
             <p class="text-sm text-legend">{formatCount(data.playlist?.songs.length, 'song')}</p>
         </div>
         <div class="flex gap-2 items-center not-sm:justify-center">
             <PlayAll tracks={data.playlist?.songs || []} {collection}/>
         </div>
         {#if isOwner}
-            <div>
-                {#if data.playlist?.public}
-                <button class="btn btn-ghost" onclick={() => updatePlaylistVisibility(data.playlist.id, false)}>Make private</button>
-                {:else}
-                <button class="btn btn-ghost" onclick={() => updatePlaylistVisibility(data.playlist?.id, true)}>Make public</button>
-                {/if}
+            <div class="flex">
+                <button class="btn btn-ghost" onclick={() => updatePlaylistVisibility(data.playlist?.id, !data.playlist?.public)}>
+                    {#if isPublic}
+                        <span class="size-5 shrink-0 text-subheading h-fit">{@html visibleIcon}</span>
+                    {:else}
+                        <span class="size-5 shrink-0 text-subheading h-fit">{@html notVisibleIcon}</span>
+                    {/if}
+                    Toggle visibility to {isPublic ? "private" : "public"}
+                </button>
+                <button class="btn btn-ghost flex items-center justify-center">
+                    <span class="size-5 shrink-0 text-subheading h-fit -translate-y-0.5">{@html trashIcon}</span>
+                    Delete playlist
+                </button>
             </div>
         {/if}
     </div>
