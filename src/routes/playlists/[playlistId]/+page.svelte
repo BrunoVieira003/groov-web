@@ -14,6 +14,7 @@
     import { API_URL } from "$lib";
     import type { Collection } from "$lib/state/queue.svelte";
     import { formatCount } from "$lib/formatters/count";
+    import { page } from "$app/state";
 
     let { data }: PageProps = $props()
 
@@ -26,6 +27,17 @@
     let pictures = $state<FileList | null>(null)
     let coverVersion = $state(0)
     let pictureSrc = $derived(`${API_URL}/playlists/${data.playlist?.id}/cover?v=${coverVersion}`)
+
+    let isOwner = $derived(page.data.session?.user.id === data.playlist?.owner?.id)
+    let extraActions = $derived.by(() => {
+        if(isOwner){
+            return [
+                {label: 'Remove from playlist', icon: removeFromPlaylistIcon, cmd: () => removeFromPlaylist(data.playlist?.id)}
+            ]
+        }
+
+        return []
+    })
 
     function updatePlaylist(playlistId: string | undefined, title: string){
         if (!playlistId) return;
@@ -45,6 +57,32 @@
             })
             .catch(() => {
                 toast.error("Failed to update title from playlist");
+            })
+            .finally(async () => {
+                await invalidateAll();
+                editing = false
+            });
+    }
+
+    function updatePlaylistVisibility(playlistId: string | undefined, visible: boolean){
+        console.log(playlistId, visible)
+        if (!playlistId) return;
+
+        fetch(`${API_URL}/playlists/${playlistId}/visibility`, {
+            method: "PATCH",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                public: visible
+            }),
+            credentials: "include",
+        })
+            .then(() => {
+                toast.success("Visibility updated");
+            })
+            .catch(() => {
+                toast.error("Failed to update visibility from playlist");
             })
             .finally(async () => {
                 await invalidateAll();
@@ -143,15 +181,23 @@
         <div class="flex gap-2 items-center not-sm:justify-center">
             <PlayAll tracks={data.playlist?.songs || []} {collection}/>
         </div>
+        {#if isOwner}
+            <div>
+                {#if data.playlist?.public}
+                <button class="btn btn-ghost" onclick={() => updatePlaylistVisibility(data.playlist.id, false)}>Make private</button>
+                {:else}
+                <button class="btn btn-ghost" onclick={() => updatePlaylistVisibility(data.playlist?.id, true)}>Make public</button>
+                {/if}
+            </div>
+        {/if}
     </div>
 </div>
 
 <SongList
 {collection}
 tracks={data.playlist?.songs || []}
-extraActions={[
-    {label: 'Remove from playlist', icon: removeFromPlaylistIcon, cmd: () => removeFromPlaylist(data.playlist?.id)}
-]}
+extraActions={extraActions}
+allowReorder={isOwner}
 />
 
 <Modal bind:this={pictureModal} title="Update playlist picture">

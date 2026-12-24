@@ -9,6 +9,7 @@
     import SearchFilter from "$lib/components/search-filter.svelte";
     import { formatCount } from "$lib/formatters/count";
     import addIcon from "$lib/assets/icons/add.svg?raw";
+    import { page } from "$app/state";
 
     let { data }: PageProps = $props()
 
@@ -27,19 +28,24 @@
         }
     }
 
+    let isLoggedIn = $derived(Boolean(page.data.session?.session.userId))
+
 </script>
 
 
 <PageHeader title="Playlists" subtitle={formatCount(data.playlists?.length, 'playlist')}>
     <SearchFilter placeholder="Search playlist by name..."/>
 </PageHeader>
-<form method="POST" class="flex not-sm:flex-col items-stretch gap-2 mb-4" onsubmit={handleCreate}>
-    <input type="text" name="title" placeholder="Your playlist name" bind:value={title} class="input w-full sm:w-72">
-    <button type="submit" class="btn btn-primary gap-1 pl-2 not-sm:w-full">
-        <span class="size-5">{@html addIcon}</span>
-        Create
-    </button>
-</form>
+
+{#if isLoggedIn} 
+    <form method="POST" class="flex not-sm:flex-col items-stretch gap-2 mb-4" onsubmit={handleCreate}>
+        <input type="text" name="title" placeholder="Your playlist name" bind:value={title} class="input w-full sm:w-72">
+        <button type="submit" class="btn btn-primary gap-1 pl-2 not-sm:w-full">
+            <span class="size-5">{@html addIcon}</span>
+            Create
+        </button>
+    </form>
+{/if}
 <PlaylistList>
     {#each data.playlists as playlist (playlist.id)}
         <PlaylistItem {playlist} onclick={() => goto(`/playlists/${playlist.id}`)}/>

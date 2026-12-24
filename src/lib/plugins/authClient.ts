@@ -14,7 +14,7 @@ export const authClient = createAuthClient({
 
 export const AUTH_ROUTES = ["/login", "/sign-up"]
 
-const MEMBER_ROUTES = ["/playlists"]
+const MEMBER_ROUTES: string[] = []
 
 const ADMIN_ROUTES = ["/settings/library"]
 

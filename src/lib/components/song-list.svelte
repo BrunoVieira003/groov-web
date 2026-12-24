@@ -22,9 +22,10 @@
         collection?: Collection
         tracks: Song[]
         extraActions?: ContextAction[]
+        allowReorder?: boolean
     }
 
-    let {collection, tracks, extraActions = []}: props = $props();
+    let {collection, tracks, extraActions = [], allowReorder = false}: props = $props();
 
     type DragTargetEvent = DragEvent & {
         currentTarget: EventTarget & HTMLDivElement;
@@ -98,6 +99,7 @@
     }
 
     function dragStart(e: DragTargetEvent) {
+        if(!allowReorder) return;
         if (collection?.type !== "playlist") return;
         dragFrom = parseInt(e.currentTarget.dataset.index ?? "");
         if (e.dataTransfer) {
@@ -106,6 +108,7 @@
     }
 
     function dragOver(e: DragTargetEvent) {
+        if(!allowReorder) return;
         if (collection?.type !== "playlist") return;
         e.preventDefault();
 
@@ -124,12 +127,16 @@
     }
 
     function dragEnd(e: DragTargetEvent) {
+        if(!allowReorder) return;
         if (collection?.type !== "playlist") return;
         dragFrom = null;
         dragTo = null;
         const relationIds = tracks.map((s) => s.relationId);
 
         fetch(`${API_URL}/playlists/${collection?.id}/reorder`, {
+            headers: {
+                "Content-Type": "application/json"
+            },
             method: "PATCH",
             body: JSON.stringify({ relationIds }),
             credentials: "include",
@@ -164,7 +171,7 @@
             {index}
             trackNumber={song.trackNumber ?? index + 1}
             onPlay={() => playItem(song)}
-            draggable={collection?.type === "playlist"}
+            draggable={allowReorder && collection?.type === "playlist"}
             onDragStart={dragStart}
             onDragOver={dragOver}
             onDragEnd={dragEnd}
