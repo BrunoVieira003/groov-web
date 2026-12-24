@@ -55,9 +55,12 @@
             Create
         </button>
     </form>
-    <Chip active={!userOnly} onclick={() => setUserOnlyFilter(false)}>All playlists</Chip>
-    <Chip active={userOnly} onclick={() => setUserOnlyFilter(true)}>My playlists</Chip>
+    <div class="mb-4">
+        <Chip active={!userOnly} onclick={() => setUserOnlyFilter(false)}>All playlists</Chip>
+        <Chip active={userOnly} onclick={() => setUserOnlyFilter(true)}>My playlists</Chip>
+    </div>
 {/if}
+
 <PlaylistGrid>
     {#each data.playlists as playlist (playlist.id)}
         <PlaylistGridItem {playlist}/>

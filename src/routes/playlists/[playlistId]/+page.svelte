@@ -4,7 +4,7 @@
     import toast from "svelte-hot-french-toast";
     import type { PageProps } from "./$types";
     import { songAction } from "$lib/state/songAction.svelte";
-    import { invalidateAll } from "$app/navigation";
+    import { goto, invalidateAll } from "$app/navigation";
     import { fallbackImage } from "$lib/plugins/fallbackImage";
     import EditIcon from "$lib/assets/icons/edit.svg?raw";
     import removeFromPlaylistIcon from "$lib/assets/icons/remove-from-playlist.svg?raw";
@@ -130,6 +130,15 @@
             });
     }
 
+    function deletePlaylist(e: any, playlistId: string){
+        e.stopPropagation()
+        if(playlistId === "") return;
+        fetch(`${API_URL}/playlists/${playlistId}`, {method: 'delete', credentials: 'include'})
+        .then(() => toast.success('Playlist removed'))
+        .catch(() => toast.error('Failed to remove playlist'))
+        .finally(() => goto("/playlists"))
+    }
+
     
 </script>
 
@@ -197,7 +206,7 @@
                     {/if}
                     Toggle visibility to {isPublic ? "private" : "public"}
                 </button>
-                <button class="btn btn-ghost flex items-center justify-center">
+                <button class="btn btn-ghost flex items-center justify-center" onclick={(e) => deletePlaylist(e, data.playlist?.id || "")}>
                     <span class="size-5 shrink-0 text-subheading h-fit -translate-y-0.5">{@html trashIcon}</span>
                     Delete playlist
                 </button>
